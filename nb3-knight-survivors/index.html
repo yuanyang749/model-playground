@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nano Banana 3 · 骑士小队 2D 骨骼割草 Demo</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Loading Splash -->
+    <div id="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-badge">NANO BANANA 3 · 2D RIGGING DEMO</div>
+        <h1>圣光赛博骑士小队</h1>
+        <p id="loading-status">正在加载 2D 分层骨骼资产与世界纹理...</p>
+        <div class="loading-bar-wrap">
+          <div id="loading-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal HUD Layer (toggle with H) -->
+    <div id="hud-layer">
+      <!-- Top-Left Party & Run Status -->
+      <div class="hud-top-left glass-panel">
+        <div class="hud-row-main">
+          <div class="lv-badge">Lv.<span id="hud-level">1</span></div>
+          <div class="exp-block">
+            <div class="exp-meta">
+              <span class="party-title">赛博圣骑士小队</span>
+              <span id="hud-wave">Wave 1 · 00:00</span>
+            </div>
+            <div class="exp-bar-bg">
+              <div id="hud-exp-fill" class="exp-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hud-stats-row">
+          <div class="stat-pill"><span class="dot dot-hp"></span>HP <strong id="hud-hp">420/420</strong></div>
+          <div class="stat-pill"><span class="dot dot-atk"></span>ATK <strong id="hud-atk">48</strong></div>
+          <div class="stat-pill"><span class="dot dot-kill"></span>击杀 <strong id="hud-kills">0</strong></div>
+          <div class="stat-pill"><span class="dot dot-loot"></span>战利品 <strong id="hud-loot">0</strong></div>
+        </div>
+      </div>
+
+      <!-- Top-Right Action Controls -->
+      <div class="hud-top-right">
+        <button id="btn-auto" class="ctrl-btn active" title="切换自动/手动 (T)">
+          <span class="btn-dot"></span>
+          <span id="lbl-auto">AUTO AI</span>
+          <kbd>T</kbd>
+        </button>
+        <button id="btn-bones" class="ctrl-btn" title="显示/隐藏 2D 骨骼线框 (B)">
+          <span>BONES</span>
+          <kbd>B</kbd>
+        </button>
+        <button id="btn-riglab" class="ctrl-btn accent" title="打开 2D 骨骼拆解实验室 (R)">
+          <span>RIG LAB</span>
+          <kbd>R</kbd>
+        </button>
+        <button id="btn-sfx" class="ctrl-btn active" title="音效开关 (M)">
+          <span id="lbl-sfx">SFX ON</span>
+          <kbd>M</kbd>
+        </button>
+        <button id="btn-hide-hud" class="ctrl-btn" title="隐藏全部 UI 纯净录屏 (H)">
+          <span>PURE</span>
+          <kbd>H</kbd>
+        </button>
+      </div>
+
+      <!-- Bottom Skill & Loot Toast Area -->
+      <div id="loot-toast-stack"></div>
+
+      <div class="hud-bottom-bar glass-panel">
+        <button id="btn-skill-slash" class="skill-chip" title="圣光符文重斩 (Space)">
+          <span class="skill-key">SPACE</span>
+          <span class="skill-name">圣光符文重斩</span>
+          <span id="cd-slash" class="skill-cd">READY</span>
+        </button>
+        <button id="btn-skill-ult" class="skill-chip ult" title="小队连携奥义 (E)">
+          <span class="skill-key">E</span>
+          <span class="skill-name">星辉全队奥义</span>
+          <span id="cd-ult" class="skill-cd">READY</span>
+        </button>
+        <div class="control-hint">
+          <span>WASD / 拖曳移动</span>
+          <span class="sep">·</span>
+          <span>B 骨骼</span>
+          <span class="sep">·</span>
+          <span>R 实验室</span>
+          <span class="sep">·</span>
+          <span>H 纯净</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Restore HUD Pill when hidden -->
+    <button id="btn-restore-hud" class="restore-hud-btn hidden" title="显示 HUD (H)">显示界面 (H)</button>
+
+    <!-- 2D Rig Lab Drawer -->
+    <aside id="rig-lab-drawer" class="rig-drawer hidden">
+      <div class="rig-drawer-header">
+        <div>
+          <div class="rig-eyebrow">NANO BANANA 3 · MULTI-LAYER RIGGING</div>
+          <h2>2D 骨骼拆解实验室</h2>
+        </div>
+        <button id="btn-close-riglab" class="icon-close" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="rig-section">
+        <label class="rig-label">选择角色模型</label>
+        <div id="rig-char-tabs" class="rig-tabs"></div>
+      </div>
+
+      <div class="rig-section rig-preview-row">
+        <div class="rig-preview-card">
+          <div class="card-cap">AI 原生底图</div>
+          <img id="rig-base-img" alt="Base Sprite" />
+        </div>
+        <div class="rig-preview-card">
+          <div class="card-cap">实时骨骼装配预览</div>
+          <canvas id="rig-preview-canvas" width="220" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="rig-section">
+        <div class="rig-controls-grid">
+          <label class="toggle-row">
+            <input type="checkbox" id="rig-chk-bones" />
+            <span>战场叠加骨骼关节点 (B)</span>
+          </label>
+          <div class="speed-row">
+            <span>动画倍速 <strong id="rig-speed-val">1.0x</strong></span>
+            <input type="range" id="rig-speed-slider" min="0.2" max="2.2" step="0.1" value="1.0" />
+          </div>
+        </div>
+        <div class="anim-pose-bar">
+          <button class="pose-btn active" data-pose="auto">Auto</button>
+          <button class="pose-btn" data-pose="idle">Idle</button>
+          <button class="pose-btn" data-pose="run">Run</button>
+          <button class="pose-btn" data-pose="attack">Attack</button>
+          <button class="pose-btn" data-pose="skill">Skill</button>
+        </div>
+      </div>
+
+      <div class="rig-section rig-parts-section">
+        <div class="parts-header">
+          <label class="rig-label">透明分层部件（实时勾选显隐）</label>
+          <button id="btn-reset-parts" class="link-btn">全部显示</button>
+        </div>
+        <div id="rig-parts-grid" class="rig-parts-grid"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

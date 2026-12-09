@@ -1,0 +1,698 @@
+{
+  "characters": {
+    "knight": {
+      "id": "knight",
+      "kind": "hero",
+      "name": "Cyber Paladin",
+      "sizeScale": 1.08,
+      "canvasSize": 512,
+      "baseSrc": "assets/knight/base.png",
+      "footY": 0.9277,
+      "bbox": [
+        0.0703,
+        0.1172,
+        0.8691,
+        0.9277
+      ],
+      "parts": [
+        {
+          "id": "01_cape",
+          "label": "Cape",
+          "src": "assets/knight/parts/01_cape.png",
+          "pivot": [
+            0.5195,
+            0.4471
+          ],
+          "bbox": [
+            0.0703,
+            0.3652,
+            0.6426,
+            0.8203
+          ]
+        },
+        {
+          "id": "02_leg_back",
+          "label": "Back Leg",
+          "src": "assets/knight/parts/02_leg_back.png",
+          "pivot": [
+            0.6348,
+            0.651
+          ],
+          "bbox": [
+            0.543,
+            0.6113,
+            0.7266,
+            0.8945
+          ]
+        },
+        {
+          "id": "03_leg_front",
+          "label": "Front Leg",
+          "src": "assets/knight/parts/03_leg_front.png",
+          "pivot": [
+            0.4385,
+            0.6103
+          ],
+          "bbox": [
+            0.3359,
+            0.5586,
+            0.541,
+            0.9277
+          ]
+        },
+        {
+          "id": "04_arm_shield",
+          "label": "Shield Arm",
+          "src": "assets/knight/parts/04_arm_shield.png",
+          "pivot": [
+            0.6626,
+            0.4662
+          ],
+          "bbox": [
+            0.5938,
+            0.3535,
+            0.8691,
+            0.7559
+          ]
+        },
+        {
+          "id": "05_torso",
+          "label": "Armor Torso",
+          "src": "assets/knight/parts/05_torso.png",
+          "pivot": [
+            0.5195,
+            0.662
+          ],
+          "bbox": [
+            0.3379,
+            0.3516,
+            0.7012,
+            0.7168
+          ]
+        },
+        {
+          "id": "06_head",
+          "label": "Helmet",
+          "src": "assets/knight/parts/06_head.png",
+          "pivot": [
+            0.5205,
+            0.3862
+          ],
+          "bbox": [
+            0.375,
+            0.1172,
+            0.666,
+            0.4375
+          ]
+        },
+        {
+          "id": "07_arm_sword",
+          "label": "Sword Arm",
+          "src": "assets/knight/parts/07_arm_sword.png",
+          "pivot": [
+            0.3823,
+            0.4019
+          ],
+          "bbox": [
+            0.0762,
+            0.2344,
+            0.4844,
+            0.7129
+          ]
+        }
+      ]
+    },
+    "mage": {
+      "id": "mage",
+      "kind": "ally",
+      "name": "Astral Witch",
+      "sizeScale": 0.98,
+      "canvasSize": 512,
+      "baseSrc": "assets/allies/mage/base.png",
+      "footY": 0.9238,
+      "bbox": [
+        0.0469,
+        0.084,
+        0.8242,
+        0.9238
+      ],
+      "parts": [
+        {
+          "id": "01_cape",
+          "label": "Cape & Hair",
+          "src": "assets/allies/mage/parts/01_cape.png",
+          "pivot": [
+            0.5674,
+            0.402
+          ],
+          "bbox": [
+            0.1641,
+            0.3145,
+            0.8105,
+            0.8008
+          ]
+        },
+        {
+          "id": "02_legs",
+          "label": "Legs & Boots",
+          "src": "assets/allies/mage/parts/02_legs.png",
+          "pivot": [
+            0.5381,
+            0.6601
+          ],
+          "bbox": [
+            0.375,
+            0.6172,
+            0.7012,
+            0.9238
+          ]
+        },
+        {
+          "id": "03_torso",
+          "label": "Mage Robe",
+          "src": "assets/allies/mage/parts/03_torso.png",
+          "pivot": [
+            0.5674,
+            0.7787
+          ],
+          "bbox": [
+            0.3105,
+            0.4102,
+            0.8242,
+            0.8438
+          ]
+        },
+        {
+          "id": "04_head",
+          "label": "Head & Hat",
+          "src": "assets/allies/mage/parts/04_head.png",
+          "pivot": [
+            0.542,
+            0.4072
+          ],
+          "bbox": [
+            0.2871,
+            0.084,
+            0.7969,
+            0.4688
+          ]
+        },
+        {
+          "id": "05_staff",
+          "label": "Staff Arm",
+          "src": "assets/allies/mage/parts/05_staff.png",
+          "pivot": [
+            0.3896,
+            0.4037
+          ],
+          "bbox": [
+            0.0469,
+            0.1562,
+            0.5039,
+            0.8633
+          ]
+        }
+      ]
+    },
+    "cleric": {
+      "id": "cleric",
+      "kind": "ally",
+      "name": "Sun Cleric",
+      "sizeScale": 0.98,
+      "canvasSize": 512,
+      "baseSrc": "assets/allies/cleric/base.png",
+      "footY": 0.9277,
+      "bbox": [
+        0.0605,
+        0.123,
+        0.8125,
+        0.9277
+      ],
+      "parts": [
+        {
+          "id": "01_hair_back",
+          "label": "Back Hair",
+          "src": "assets/allies/cleric/parts/01_hair_back.png",
+          "pivot": [
+            0.5088,
+            0.2189
+          ],
+          "bbox": [
+            0.2773,
+            0.1426,
+            0.7129,
+            0.5664
+          ]
+        },
+        {
+          "id": "02_legs",
+          "label": "Legs & Shoes",
+          "src": "assets/allies/cleric/parts/02_legs.png",
+          "pivot": [
+            0.5195,
+            0.6422
+          ],
+          "bbox": [
+            0.3809,
+            0.5957,
+            0.6582,
+            0.9277
+          ]
+        },
+        {
+          "id": "03_torso",
+          "label": "Priestess Dress",
+          "src": "assets/allies/cleric/parts/03_torso.png",
+          "pivot": [
+            0.5088,
+            0.7871
+          ],
+          "bbox": [
+            0.207,
+            0.3887,
+            0.8105,
+            0.8574
+          ]
+        },
+        {
+          "id": "04_head",
+          "label": "Head & Crown",
+          "src": "assets/allies/cleric/parts/04_head.png",
+          "pivot": [
+            0.5234,
+            0.3954
+          ],
+          "bbox": [
+            0.3594,
+            0.123,
+            0.6875,
+            0.4473
+          ]
+        },
+        {
+          "id": "05_wand",
+          "label": "Wand Arm",
+          "src": "assets/allies/cleric/parts/05_wand.png",
+          "pivot": [
+            0.3955,
+            0.4027
+          ],
+          "bbox": [
+            0.0645,
+            0.2305,
+            0.5059,
+            0.7227
+          ]
+        }
+      ]
+    },
+    "rogue": {
+      "id": "rogue",
+      "kind": "ally",
+      "name": "Shadow Rogue",
+      "sizeScale": 0.98,
+      "canvasSize": 512,
+      "baseSrc": "assets/allies/rogue/base.png",
+      "footY": 0.9297,
+      "bbox": [
+        0.0723,
+        0.1055,
+        0.9688,
+        0.9297
+      ],
+      "parts": [
+        {
+          "id": "01_scarf",
+          "label": "Trailing Scarf",
+          "src": "assets/allies/rogue/parts/01_scarf.png",
+          "pivot": [
+            0.375,
+            0.3173
+          ],
+          "bbox": [
+            0.1465,
+            0.2793,
+            0.6348,
+            0.4902
+          ]
+        },
+        {
+          "id": "02_legs",
+          "label": "Legs & Boots",
+          "src": "assets/allies/rogue/parts/02_legs.png",
+          "pivot": [
+            0.5312,
+            0.5938
+          ],
+          "bbox": [
+            0.3359,
+            0.5391,
+            0.7266,
+            0.9297
+          ]
+        },
+        {
+          "id": "03_torso",
+          "label": "Rogue Vest",
+          "src": "assets/allies/rogue/parts/03_torso.png",
+          "pivot": [
+            0.375,
+            0.6475
+          ],
+          "bbox": [
+            0.0742,
+            0.3652,
+            0.6758,
+            0.6973
+          ]
+        },
+        {
+          "id": "04_head",
+          "label": "Head & Mask",
+          "src": "assets/allies/rogue/parts/04_head.png",
+          "pivot": [
+            0.54,
+            0.4287
+          ],
+          "bbox": [
+            0.3672,
+            0.1055,
+            0.7129,
+            0.4902
+          ]
+        },
+        {
+          "id": "05_daggers",
+          "label": "Daggers Arm",
+          "src": "assets/allies/rogue/parts/05_daggers.png",
+          "pivot": [
+            0.6875,
+            0.5151
+          ],
+          "bbox": [
+            0.5957,
+            0.3887,
+            0.9629,
+            0.75
+          ]
+        }
+      ]
+    },
+    "goblin": {
+      "id": "goblin",
+      "kind": "enemy",
+      "name": "Goblin Raider",
+      "sizeScale": 0.78,
+      "canvasSize": 512,
+      "baseSrc": "assets/enemies/goblin/base.png",
+      "footY": 0.9297,
+      "bbox": [
+        0.0957,
+        0.1406,
+        0.877,
+        0.9297
+      ],
+      "parts": [
+        {
+          "id": "01_legs",
+          "label": "Legs",
+          "src": "assets/enemies/goblin/parts/01_legs.png",
+          "pivot": [
+            0.5303,
+            0.5988
+          ],
+          "bbox": [
+            0.3281,
+            0.5449,
+            0.7324,
+            0.9297
+          ]
+        },
+        {
+          "id": "02_torso",
+          "label": "Torso & Buckler",
+          "src": "assets/enemies/goblin/parts/02_torso.png",
+          "pivot": [
+            0.6104,
+            0.7527
+          ],
+          "bbox": [
+            0.3438,
+            0.3809,
+            0.877,
+            0.8184
+          ]
+        },
+        {
+          "id": "03_head",
+          "label": "Head",
+          "src": "assets/enemies/goblin/parts/03_head.png",
+          "pivot": [
+            0.5117,
+            0.4409
+          ],
+          "bbox": [
+            0.2598,
+            0.1406,
+            0.7637,
+            0.498
+          ]
+        },
+        {
+          "id": "04_weapon",
+          "label": "Weapon Arm",
+          "src": "assets/enemies/goblin/parts/04_weapon.png",
+          "pivot": [
+            0.3872,
+            0.4358
+          ],
+          "bbox": [
+            0.0957,
+            0.2656,
+            0.4844,
+            0.752
+          ]
+        }
+      ]
+    },
+    "skeleton": {
+      "id": "skeleton",
+      "kind": "enemy",
+      "name": "Bone Shieldbearer",
+      "sizeScale": 0.85,
+      "canvasSize": 512,
+      "baseSrc": "assets/enemies/skeleton/base.png",
+      "footY": 0.9258,
+      "bbox": [
+        0.0703,
+        0.1309,
+        0.8809,
+        0.9258
+      ],
+      "parts": [
+        {
+          "id": "01_legs",
+          "label": "Bone Legs",
+          "src": "assets/enemies/skeleton/parts/01_legs.png",
+          "pivot": [
+            0.5273,
+            0.6638
+          ],
+          "bbox": [
+            0.332,
+            0.6211,
+            0.7227,
+            0.9258
+          ]
+        },
+        {
+          "id": "02_torso",
+          "label": "Ribcage & Shield",
+          "src": "assets/enemies/skeleton/parts/02_torso.png",
+          "pivot": [
+            0.4756,
+            0.7356
+          ],
+          "bbox": [
+            0.0703,
+            0.3555,
+            0.8809,
+            0.8027
+          ]
+        },
+        {
+          "id": "03_head",
+          "label": "Skull & Helmet",
+          "src": "assets/enemies/skeleton/parts/03_head.png",
+          "pivot": [
+            0.5293,
+            0.3855
+          ],
+          "bbox": [
+            0.3828,
+            0.1328,
+            0.6758,
+            0.4336
+          ]
+        },
+        {
+          "id": "04_weapon",
+          "label": "Sword Arm",
+          "src": "assets/enemies/skeleton/parts/04_weapon.png",
+          "pivot": [
+            0.3774,
+            0.4004
+          ],
+          "bbox": [
+            0.1094,
+            0.2363,
+            0.4668,
+            0.7051
+          ]
+        }
+      ]
+    },
+    "dark_knight": {
+      "id": "dark_knight",
+      "kind": "elite",
+      "name": "Abyssal Warlord",
+      "sizeScale": 1.38,
+      "canvasSize": 512,
+      "baseSrc": "assets/enemies/dark_knight/base.png",
+      "footY": 0.9473,
+      "bbox": [
+        0.0195,
+        0.0527,
+        0.9414,
+        0.9473
+      ],
+      "parts": [
+        {
+          "id": "01_halo_cape",
+          "label": "Rune Halo & Cape",
+          "src": "assets/enemies/dark_knight/parts/01_halo_cape.png",
+          "pivot": [
+            0.627,
+            0.2057
+          ],
+          "bbox": [
+            0.3281,
+            0.0527,
+            0.9414,
+            0.9023
+          ]
+        },
+        {
+          "id": "02_legs",
+          "label": "Armored Legs",
+          "src": "assets/enemies/dark_knight/parts/02_legs.png",
+          "pivot": [
+            0.5791,
+            0.6332
+          ],
+          "bbox": [
+            0.3301,
+            0.582,
+            0.8281,
+            0.9473
+          ]
+        },
+        {
+          "id": "03_torso",
+          "label": "Obsidian Torso",
+          "src": "assets/enemies/dark_knight/parts/03_torso.png",
+          "pivot": [
+            0.627,
+            0.681
+          ],
+          "bbox": [
+            0.3867,
+            0.3008,
+            0.8672,
+            0.748
+          ]
+        },
+        {
+          "id": "04_head",
+          "label": "Horned Helmet",
+          "src": "assets/enemies/dark_knight/parts/04_head.png",
+          "pivot": [
+            0.5645,
+            0.4177
+          ],
+          "bbox": [
+            0.4004,
+            0.0781,
+            0.7285,
+            0.4824
+          ]
+        },
+        {
+          "id": "05_weapon",
+          "label": "Battleaxe Arm",
+          "src": "assets/enemies/dark_knight/parts/05_weapon.png",
+          "pivot": [
+            0.3823,
+            0.435
+          ],
+          "bbox": [
+            0.0234,
+            0.1875,
+            0.502,
+            0.8945
+          ]
+        }
+      ]
+    }
+  },
+  "world": {
+    "ground_tile": {
+      "src": "assets/world/ground_tile.png",
+      "width": 1024,
+      "height": 1024,
+      "footY": 1.0,
+      "bbox": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "tree_oak": {
+      "src": "assets/world/tree_oak.png",
+      "width": 512,
+      "height": 512,
+      "footY": 0.9023,
+      "bbox": [
+        0.0508,
+        0.0859,
+        0.9434,
+        0.9023
+      ]
+    },
+    "bush": {
+      "src": "assets/world/bush.png",
+      "width": 512,
+      "height": 512,
+      "footY": 0.8594,
+      "bbox": [
+        0.0879,
+        0.1484,
+        0.9082,
+        0.8594
+      ]
+    },
+    "rock": {
+      "src": "assets/world/rock.png",
+      "width": 512,
+      "height": 512,
+      "footY": 0.7812,
+      "bbox": [
+        0.1172,
+        0.2324,
+        0.873,
+        0.7812
+      ]
+    }
+  }
+}

@@ -11,6 +11,7 @@
 
 | 项目名称 | 创建模型 | 类型 | 在线体验 |
 | :--- | :--- | :--- | :--- |
+| **NB3 KNIGHT SURVIVORS · 赛博圣骑士小队** | `Nano Banana 3` | 7 角色 4~7 层 2D 骨骼绑定 × 小队自动割草 × 实时拆件实验室 | [立即体验](https://yuanyang749.github.io/model-playground/nb3-knight-survivors/) |
 | **NB3 LIVE2D LAB · Live2D 14 层一键拆件工坊** | `Nano Banana 3` | 3 套角色 × 14 层透明拆件 × 3D 玻璃爆炸 × 纯前端直出真 PSD | [立即体验](https://yuanyang749.github.io/model-playground/nb3-live2d-lab/) |
 | **NB3 GAME LAB · 游戏资产实时检视台** | `Nano Banana 3` | 4 合 1 WebGL2 实时法线光照 × 拆层视差 × 3D 分层 SVG 卡牌工作台 | [立即体验](https://yuanyang749.github.io/model-playground/nb3-game-lab/) |
 | **FUTURE.md · 未来备忘录** | `Gemini 4 Carbon` | 后智能体时代超现实交互宣言 | [立即体验](https://yuanyang749.github.io/model-playground/future-md/) |
@@ -135,6 +136,21 @@
 - **纯前端直出真 14 层 Adobe PSD**：内置浏览器端 PackBits RLE PSD 编码器，一键打包下载可直接导入 Photoshop / Photopea / Live2D Cubism 的标准分层 `.psd`。
 
 详见 [`nb3-live2d-lab/README.md`](./nb3-live2d-lab/README.md)。
+
+---
+
+## 9. NB3 KNIGHT SURVIVORS · 赛博圣骑士小队 (`./nb3-knight-survivors`)
+> **资产生成模型**：`gemini-nano-banana-3`（Vertex AI）
+
+![NB3 KNIGHT SURVIVORS](./assets/nb3-knight-survivors.png)
+
+基于 **Nano Banana 3** 从 2D 资产生成、多图层透明拆解到 2D 骨骼绑定（Rigging）全链路打造的纯 HTML5 & JS 俯视角小队自动割草 RPG Demo：
+- **赛博圣骑士焕新重塑**：沿用 `nb3-game-lab` 骑士形象，将提灯替换为**青金发光符文大剑 + 符文银蓝塔盾**，重塑为 2.8 头身 2.5D Q 版比例与 7 层独立骨骼部件。
+- **7 名全骨骼绑定角色 + 无限无缝草地**：包含 4 人小队（骑士、星术法师、圣光牧师、暗影刺客）与 3 档敌人（哥布林、骷髅盾兵、基于 `boss_sprite.png` 的暗黑符文精英战将），均由原生透明拆解图层配合关节枢轴驱动行走、挥砍与披风摆动。
+- **2D 骨骼拆解实验室（`R` 键）**：实时对比原生底图与骨骼装配效果，支持战场叠加骨骼线框（`B` 键）与勾选隐藏任意单独图层。
+- **高燃割草特效与掉落**：内置连锁闪电、天降圣光柱、2.5D 旋转星芒魔法阵、流星雨、弯月弧光斩、暗黑风稀有度光柱掉落及 Web Audio 合成音效。
+
+详见 [`nb3-knight-survivors/README.md`](./nb3-knight-survivors/README.md)。
 
 ---
 
