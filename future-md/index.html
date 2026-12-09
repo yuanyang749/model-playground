@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE.md — A Working Manifesto for the Post-Inference Era</title>
+  <meta
+    name="description"
+    content="An interactive surrealist living-theater editorial manifesto on future AI and what humans still bring to the table when intelligence becomes tap water."
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231133b8'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fc4109'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Cutive+Mono&family=Instrument+Serif:ital@0;1&display=swap"
+  />
+  <script>
+    if (
+      location.search.includes('read') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.documentElement.classList.add('reading');
+    }
+  </script>
+  <link rel="stylesheet" href="./css/style.css?v=3.7" />
+</head>
+<body class="is-loading" data-hud="light">
+  <!-- 顶部顺滑进度细线 -->
+  <div class="beat-progress" aria-hidden="true">
+    <div class="beat-progress-bar" id="beat-progress-bar"></div>
+  </div>
+
+  <!-- 顶部固定 HUD -->
+  <header class="hud" id="hud">
+    <div class="hud-left">
+      <button
+        class="hud-compass"
+        id="hud-compass"
+        type="button"
+        aria-label="Replay opening sequence from top"
+        title="Click to replay opening"
+      >
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <!-- 外圈黄铜刻度环 -->
+          <circle cx="40" cy="40" r="32" fill="#f2eadc" stroke="#c89d4c" stroke-width="3.2" />
+          <circle cx="40" cy="40" r="27" fill="none" stroke="#201e1f" stroke-width="1" stroke-dasharray="2 5" opacity="0.35" />
+          <polygon points="40,5 43,12 37,12" fill="#fc4109" />
+          <!-- 浮雕星瞳 -->
+          <path d="M 19 40 Q 40 24 61 40 Q 40 56 19 40 Z" fill="#fbf7f0" stroke="#201e1f" stroke-width="1.6" stroke-opacity="0.55" />
+          <g id="compass-pupil-group">
+            <circle cx="40" cy="40" r="7.5" fill="#1838a8" />
+            <circle cx="40" cy="40" r="3.8" fill="#1d1b1c" />
+            <circle cx="42.4" cy="37.4" r="1.8" fill="#fbf7f0" />
+          </g>
+          <!-- 眨眼上眼睑 -->
+          <path id="compass-eyelid" d="M 18 40 Q 40 23 62 40 L 62 18 L 18 18 Z" fill="#f2eadc" opacity="0" />
+        </svg>
+      </button>
+
+      <button class="hud-file" id="hud-file" type="button" title="Open raw FUTURE.md">
+        <span>FUTURE.md</span>
+        <span class="hud-file-dot" aria-hidden="true"></span>
+      </button>
+
+      <div class="hud-crumb" id="hud-crumb" aria-live="polite"></div>
+    </div>
+
+    <div class="hud-right">
+      <button class="hud-sub-toggle" id="hud-zh-toggle" type="button" title="Toggle Chinese subtitles">中</button>
+      <button class="hud-watch" id="hud-watch" type="button" aria-pressed="false" title="Auto-play chapters">
+        <span class="hud-watch-dot" aria-hidden="true"></span>
+        <span class="hud-watch-label" id="hud-watch-label">watch</span>
+      </button>
+      <button class="hud-index" id="hud-index" type="button" aria-expanded="false" aria-controls="index-overlay">
+        <span id="hud-index-label">index</span>
+        <span class="hud-index-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 全局物理橙点主角 -->
+  <div class="dot" id="dot" aria-hidden="true"></div>
+
+  <!-- 固定全屏舞台 -->
+  <main id="stage">
+    <!-- Scene 0: Hero (FUTURE.md — 棱镜光学色散 + 眨眼建筑师 + 呼吸灯晕) -->
+    <section class="scene scene-hero is-active" data-scene="hero" aria-label="FUTURE.md Cover">
+      <div class="scene-inner">
+        <div class="hero-wall-tint"></div>
+        <div class="hero-floor"></div>
+
+        <!-- 实时光学折射色散与微尘画布 -->
+        <canvas class="theater-canvas hero-optics-canvas" id="hero-optics-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-title-wrap p-mid" id="hero-title-wrap">
+          <h1 class="h-title">
+            <span class="h-future" id="h-future">FUTURE</span>
+            <span class="h-slot" id="h-slot" aria-hidden="true"></span>
+            <span class="h-md" id="h-md">md</span>
+          </h1>
+        </div>
+
+        <div class="hero-plant p-fg" id="hero-plant">
+          <img src="./assets/hero-console-plant.webp" alt="Sculpted walnut stool with cobalt nautilus vase and fiddle-leaf branches" />
+        </div>
+
+        <div class="hero-architect p-mid" id="hero-architect">
+          <div class="architect-figure" id="hero-architect-figure">
+            <img class="base-pose" src="./assets/hero-architect.webp" alt="Architect in cream and terracotta knitwear cradling a glass prism" />
+            <img class="blink-layer" id="hero-architect-blink" src="./assets/hero-architect-blink.webp" alt="" aria-hidden="true" />
+          </div>
+          <span class="hero-prism-pin" id="hero-prism-pin" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero-lamp p-fg" id="hero-lamp">
+          <img src="./assets/hero-beacon-lamp.webp" alt="Minimalist arched brass floor lamp with glowing milk-glass orb" />
+        </div>
+
+        <div class="hero-quote" id="hero-quote">
+          <p><span class="q-sym">&gt;</span>a working manifesto for the post-inference era.</p>
+          <p><span class="q-sym">&gt;</span>not a forecast. not a hype deck. notes to stay human.</p>
+          <p><span class="q-sym">&gt;</span>last compiled at 02:14 am, while agents shipped overnight.</p>
+        </div>
+
+        <div class="hero-meta-left" id="hero-meta-left">POST-INFERENCE EDITION · 01</div>
+        <div class="hero-meta-right" id="hero-meta-right">NOV 2026</div>
+
+        <div class="o-hint" id="hero-scroll-hint" aria-hidden="true">
+          <span>scroll</span>
+          <span class="o-hint-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 1: ? what happens next (拆层黄铜水龙头 + 交互式流体光瀑与涟漪画布) -->
+    <section class="scene scene-what" data-scene="what" aria-label="What happens next">
+      <div class="scene-inner what-layout">
+        <canvas class="theater-canvas what-fluid-canvas" id="what-fluid-canvas" aria-hidden="true"></canvas>
+
+        <div class="what-copy">
+          <p class="md-tag"><span class="md-sym">##</span><span>what happens next</span></p>
+          <div data-beat-group="0">
+            <h2 class="what-h" data-reveal="lines">
+              Intelligence is becoming <span class="serif-em">tap water.</span><span class="what-anchor-1"></span>
+            </h2>
+            <p class="zh-note">当智力像自来水一样拧开即来，人类究竟端什么上桌？</p>
+          </div>
+          <div data-beat-group="1">
+            <p class="what-say" data-reveal="lines">
+              Everyone says <span class="serif-em">“taste.”</span> Taste is just the surface.
+            </p>
+            <p class="what-sub" data-reveal="lines">
+              Underneath it is an engine no model can own — intent, friction, and unreasonable care.<span class="what-anchor-2"></span>
+            </p>
+            <p class="zh-note">品味只是水面浮冰；冰面之下那台模型永远无法拥有的引擎，才是人类的底牌。</p>
+          </div>
+        </div>
+        <div class="what-art p-fg">
+          <div class="faucet-stage stage-prop">
+            <div class="faucet-body" id="faucet-body">
+              <img id="faucet-img" src="./assets/prop-faucet-dry.webp" alt="Floating vintage brass faucet pouring a live stream of luminous intelligence" />
+              <span class="faucet-spout-pin" id="faucet-spout-pin" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 2: 01. hoard questions, not answers (反重力问号海 + 倒立眨眼钟摆) -->
+    <section class="scene scene-c1" data-scene="c1" aria-label="01 Hoard questions">
+      <div class="scene-inner">
+        <div class="c1-sky"></div>
+        <div class="c1-sea"></div>
+        <canvas class="theater-canvas c1-horizon-canvas" id="c1-horizon-canvas" aria-hidden="true"></canvas>
+
+        <div class="c1-stage">
+          <div class="c1-top" data-beat-group="0">
+            <p class="md-tag"><span class="md-sym">###</span><span>01. hoard questions, not answers</span></p>
+            <h2 class="c1-lead" data-reveal="lines">
+              Answers are deflating.<br /><span class="serif-em">Questions</span> are compounding.<span class="c1-anchor-1"></span>
+            </h2>
+            <p class="zh-note">答案正在通缩，提问正在复利。</p>
+          </div>
+
+          <div class="c1-inverted p-mid stage-prop" data-beat-group="1">
+            <div class="c1-inverted-body" id="c1-inverted-body">
+              <img class="base-pose" src="./assets/hero-architect.webp" alt="Inverted architect walking along the horizon" />
+              <img class="blink-layer" id="c1-inverted-blink" src="./assets/hero-architect-blink.webp" alt="" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div class="c1-horizon-right" data-beat-group="1">
+            <p class="c1-horizon-small" data-reveal="lines">The average is the floor,</p>
+            <p class="c1-horizon-big" data-reveal="lines">not the <span class="serif-em">ceiling.</span><span class="c1-anchor-2"></span></p>
+            <p class="zh-note">模型的均值只是地板，不是天花板。</p>
+          </div>
+
+          <div class="c1-bottom" data-beat-group="0">
+            <p class="c1-sub" data-reveal="lines">
+              Collect the questions that make an algorithm hesitate.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: 02. escape the regression to the mean (5 台同步 CRT 示波器 vs 1% 狂野异常频谱) -->
+    <section class="scene scene-c2" data-scene="c2" aria-label="02 Escape the mean">
+      <div class="scene-inner">
+        <div class="c2-wall"></div>
+        <div class="c2-floor"></div>
+        <canvas class="theater-canvas c2-scope-canvas" id="c2-scope-canvas" aria-hidden="true"></canvas>
+
+        <div class="c2-inner">
+          <div class="c2-top" data-beat-group="0">
+            <p class="md-tag"><span class="md-sym">###</span><span>02. escape the regression to the mean</span></p>
+            <h2 class="c2-desc" data-reveal="lines">
+              Models average the entire internet.<br />
+              Smooth. Polite. Utterly <span class="serif-em">forgettable.</span><span class="c2-anchor-1"></span>
+            </h2>
+            <p class="zh-note">大模型对全人类历史求了加权平均——顺滑、得体，也毫无体温。</p>
+          </div>
+
+          <div class="c2-gallery" data-beat-group="1">
+            <div class="c2-crowd p-mid" id="c2-crowd">
+              <div class="crt-clone stage-prop" style="--stagger: 0ms"><img src="./assets/prop-crt-clone.webp" alt="Uniform CRT terminal figure 1" /></div>
+              <div class="crt-clone stage-prop" style="--stagger: 60ms"><img src="./assets/prop-crt-clone.webp" alt="Uniform CRT terminal figure 2" /></div>
+              <div class="crt-clone stage-prop" style="--stagger: 120ms"><img src="./assets/prop-crt-clone.webp" alt="Uniform CRT terminal figure 3" /></div>
+              <div class="crt-clone stage-prop" style="--stagger: 180ms"><img src="./assets/prop-crt-clone.webp" alt="Uniform CRT terminal figure 4" /></div>
+              <div class="crt-clone stage-prop" style="--stagger: 240ms"><img src="./assets/prop-crt-clone.webp" alt="Uniform CRT terminal figure 5" /></div>
+            </div>
+            <div class="c2-rope-zone p-fg stage-prop" style="--stagger: 280ms">
+              <svg class="velvet-rope" viewBox="0 0 320 120" aria-hidden="true">
+                <rect x="24" y="102" width="38" height="8" rx="4" fill="#d9a441" stroke="#201e1f" stroke-width="2"/>
+                <rect x="39" y="24" width="8" height="78" fill="#e5b85c" stroke="#201e1f" stroke-width="2"/>
+                <circle cx="43" cy="20" r="9" fill="#f3cd7a" stroke="#201e1f" stroke-width="2"/>
+                <rect x="256" y="102" width="38" height="8" rx="4" fill="#d9a441" stroke="#201e1f" stroke-width="2"/>
+                <rect x="271" y="24" width="8" height="78" fill="#e5b85c" stroke="#201e1f" stroke-width="2"/>
+                <circle cx="275" cy="20" r="9" fill="#f3cd7a" stroke="#201e1f" stroke-width="2"/>
+                <path d="M 47 34 Q 159 98 271 34" fill="none" stroke="#c82d2d" stroke-width="11" stroke-linecap="round"/>
+                <path d="M 47 34 Q 159 98 271 34" fill="none" stroke="#8a1414" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+              <div class="c2-anchor-2" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="c2-foot-wrap" data-beat-group="1">
+            <p class="c2-footer" data-reveal="lines">
+              Real craft lives <span class="serif-em">beyond the velvet rope</span> — in the 1% that refuses to average out.
+            </p>
+            <p class="zh-note">真正的创造，发生在均值隔离绳之外那 1% 拒绝被平均的冒犯里。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4: 03. keep skin in the physical world (实时心跳 ECG 示波 + 飘落雏菊花瓣与露珠) -->
+    <section class="scene scene-c3" data-scene="c3" aria-label="03 Skin in the game">
+      <div class="scene-inner c3-layout">
+        <canvas class="theater-canvas c3-pulse-canvas" id="c3-pulse-canvas" aria-hidden="true"></canvas>
+
+        <div class="c3-copy">
+          <p class="md-tag"><span class="md-sym">###</span><span>03. keep skin in the physical world</span></p>
+          <div data-beat-group="0">
+            <h2 class="c3-say" data-reveal="lines">
+              Agents simulate <span class="serif-em">ten thousand</span> futures,<span class="c3-anchor-1"></span>
+            </h2>
+            <p class="zh-note">智能体可以在沙盒里推演一万种未来，</p>
+          </div>
+          <div data-beat-group="1">
+            <p class="c3-sub" data-reveal="lines">
+              yet never lose sleep at 3 a.m. over a single wrong call.<span class="c3-anchor-2"></span>
+            </p>
+            <p class="c3-em" data-reveal="lines">
+              Stakes require a pulse.
+            </p>
+            <p class="zh-note">却不会为一次误判失眠。带有痛感的「具身在场」，永远比无痛的正确更昂贵。</p>
+          </div>
+        </div>
+        <div class="c3-art-wrap p-fg" data-beat-group="1">
+          <div class="c3-glove stage-prop" id="c3-glove">
+            <img src="./assets/prop-glove-daisy.webp" alt="Empty floating vintage white astronaut glove delicately holding a living wild daisy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: 04. conduct swarms (独立挥拍黄铜指挥棒 + 7 只双帧 Boids 折纸鸟群实时盘旋) -->
+    <section class="scene scene-c4" data-scene="c4" aria-label="04 Conduct swarms">
+      <div class="scene-inner c4-layout">
+        <div class="c4-orbit-stage p-fg" data-beat-group="1">
+          <div class="c4-ring stage-prop">
+            <div class="c4-orb-photo" id="c4-orb-photo">
+              <span class="c4-gold-halo" aria-hidden="true"></span>
+              <img class="c4-baton" id="c4-baton" src="./assets/prop-baton-only.webp" alt="Brass orchestral conductor baton" />
+              <canvas class="c4-swarm-canvas" id="c4-swarm-canvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="c4-satellites" aria-hidden="true">
+              <span class="c4-sat s1"></span>
+              <span class="c4-sat s2"></span>
+              <span class="c4-sat s3"></span>
+            </div>
+          </div>
+          <span class="c4-conduct-hint">MOVE CURSOR · conduct the flock</span>
+        </div>
+
+        <div>
+          <p class="md-tag"><span class="md-sym">###</span><span>04. conduct swarms, don't race calculators</span></p>
+          <div data-beat-group="0">
+            <h2 class="c4-say" data-reveal="lines">
+              Stop racing silicon on <span class="serif-em">velocity.</span><span class="c4-anchor-1"></span>
+            </h2>
+            <p class="zh-note">停止和硅基生命比拼算力与手速。</p>
+          </div>
+          <div data-beat-group="1">
+            <p class="c4-sub" data-reveal="lines">
+              Treat AI as <span class="accent-em">a verb,</span> never an altar. Step onto the <span class="serif-em">podium</span> — define tension, edit the silence, own the tempo.<span class="c4-anchor-2"></span>
+            </p>
+            <p class="zh-note">把 AI 当动词去调度，而非神龛去仰望；站在指挥台上，裁决冲突、取舍与留白。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 6: 05. guard the glitch (无框裸透明艺术物件 + 倒走怀表指针 + 文字崩塌刚体胶囊) -->
+    <section class="scene scene-c5" data-scene="c5" aria-label="05 Guard the glitch">
+      <div class="scene-inner">
+        <div class="c5-arena" id="c5-arena" data-beat-group="1">
+          <!-- 4 件无框原生透明艺术品 -->
+          <div class="c5-prop c5-prop--kintsugi" data-prop="0">
+            <img src="./assets/glitch-kintsugi.webp" alt="Celadon ceramic bowl repaired with gold kintsugi seams" />
+            <span class="kintsugi-spark" aria-hidden="true"></span>
+          </div>
+          <div class="c5-prop c5-prop--watch" data-prop="1">
+            <img src="./assets/glitch-watch.webp" alt="Melting brass pocket watch with hands running backward" />
+            <svg class="watch-live-hands" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="3" fill="#fc4109" />
+              <line id="watch-hand-hour" x1="50" y1="50" x2="50" y2="33" stroke="#1d1b1c" stroke-width="2.6" stroke-linecap="round" />
+              <line id="watch-hand-min" x1="50" y1="50" x2="50" y2="25" stroke="#1d1b1c" stroke-width="1.9" stroke-linecap="round" />
+              <line id="watch-hand-sec" x1="50" y1="54" x2="50" y2="22" stroke="#fc4109" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="c5-prop c5-prop--paper" data-prop="2">
+            <img src="./assets/glitch-paper.webp" alt="Hand-folded graph paper airplane with red ink notes" />
+          </div>
+          <div class="c5-prop c5-prop--orange" data-prop="3">
+            <img src="./assets/glitch-prism-orange.webp" alt="Half blood orange revealing crystalline prism facets inside" />
+          </div>
+
+          <!-- 4 枚随重力一同崩塌砸落的实体文字刚体胶囊（致敬原站 Ch.5） -->
+          <div class="c5-chip" data-chip="0">folded drafts</div>
+          <div class="c5-chip" data-chip="1">half-finished</div>
+          <div class="c5-chip" data-chip="2">3 a.m. typo</div>
+          <div class="c5-chip" data-chip="3">uncompressed pause</div>
+        </div>
+
+        <div class="c5-layout">
+          <div class="c5-head" data-beat-group="0">
+            <p class="md-tag"><span class="md-sym">###</span><span>05. guard the glitch and the unspoken</span></p>
+            <h2 class="c5-say" data-reveal="lines">
+              Machines chase <span class="serif-em">symmetry.</span><br />
+              Humans recognize each other in the <span class="serif-em">cracks.</span><span class="c5-anchor-1"></span>
+            </h2>
+            <p class="zh-note">机器迷恋光滑与闭合；人却在金缮般的裂隙与停顿里认出彼此。</p>
+            <span class="c5-badge" data-beat-group="1">DRAG &amp; THROW · artifacts &amp; words obey gravity</span>
+          </div>
+
+          <div class="c5-footer" data-beat-group="1">
+            <p class="c5-sub" data-reveal="lines">
+              Keep the folded drafts, the half-finished sentences, and the pauses no tokenizer can compress.<span class="c5-anchor-2"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 7: 06. architect meaning (3D 铰链开门 + 门内实时流动星海日出 + 丁达尔光柱) -->
+    <section class="scene scene-c6" data-scene="c6" aria-label="06 Architect meaning">
+      <div class="scene-inner c6-layout">
+        <canvas class="theater-canvas c6-light-canvas" id="c6-light-canvas" aria-hidden="true"></canvas>
+
+        <div class="c6-copy">
+          <p class="md-tag"><span class="md-sym">###</span><span>06. architect meaning in post-scarcity</span></p>
+          <div data-beat-group="0">
+            <h2 class="c6-say" data-reveal="lines">
+              When building anything costs <span class="serif-em">zero,</span><span class="c6-anchor-1"></span>
+            </h2>
+            <p class="zh-note">当造出任何东西的边际成本趋近于零，</p>
+          </div>
+          <div data-beat-group="1">
+            <p class="c6-sub" data-reveal="lines">
+              <span class="serif-em">“why should this exist?”</span> becomes the only hard problem left.<span class="c6-anchor-2"></span>
+            </p>
+            <p class="zh-note">「为什么它值得存在」成为人类最后一道真正的难题。</p>
+          </div>
+        </div>
+
+        <div class="c6-frame-wrap p-fg" data-beat-group="1">
+          <div class="c6-portal stage-prop">
+            <!-- 门内实时流动星空日出 -->
+            <div class="c6-cosmos-mask">
+              <canvas class="c6-cosmos-canvas" id="c6-cosmos-canvas" aria-hidden="true"></canvas>
+            </div>
+            <!-- 3D 铰链红木门页（绕右侧门轴向内推开） -->
+            <div class="c6-door-stage">
+              <div class="c6-door-leaf" id="c6-door-leaf">
+                <img src="./assets/prop-door-leaf.webp" alt="Carved mahogany door swinging open into a starry sunrise" />
+              </div>
+            </div>
+            <!-- 镂空红木拱门框前景 -->
+            <img class="c6-arch-frame" src="./assets/prop-arch-frame.webp" alt="Freestanding wooden arched doorway frame" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 8: 07. own the horizon. fully. (眨眼叉腰主角 + 真实齿数比啮合机械放大器 + 瓷盘波纹) -->
+    <section class="scene scene-c7" data-scene="c7" aria-label="07 Own the horizon">
+      <div class="scene-inner">
+        <!-- 背后赭石墙上的精密机械放大器齿轮连杆引擎（39:26 精确啮合 + 辐条曲柄滑块） -->
+        <div class="c7-machine-stage" aria-hidden="true">
+          <div class="c7-rig c7-rig-left">
+            <img class="c7-gear c7-gear-big" id="c7-gear-big-l" src="./assets/prop-gear-brass.webp" alt="" />
+            <img class="c7-gear c7-gear-small" id="c7-gear-small-l" src="./assets/prop-gear-copper.webp" alt="" />
+            <svg class="c7-linkage-svg" viewBox="0 0 280 280">
+              <!-- 1. 竖直金属导轨槽（x = 108） -->
+              <rect x="103" y="16" width="10" height="106" rx="5" fill="rgba(29,27,28,0.22)" stroke="rgba(243,234,216,0.34)" stroke-width="1.5" />
+              <line x1="108" y1="22" x2="108" y2="116" stroke="rgba(243,234,216,0.38)" stroke-width="2" stroke-dasharray="3 5" />
+              <!-- 2. 活塞滑块本体（中心对齐 (108, pistonY)） -->
+              <g id="c7-piston-head" transform="translate(108, 72)">
+                <rect x="-21" y="-14" width="42" height="28" rx="6" fill="#f3ead8" stroke="#1d1b1c" stroke-width="2" />
+                <line x1="-14" y1="-8" x2="14" y2="-8" stroke="rgba(29,27,28,0.16)" stroke-width="1.5" />
+                <line x1="-14" y1="8" x2="14" y2="8" stroke="rgba(29,27,28,0.16)" stroke-width="1.5" />
+              </g>
+              <!-- 3. 刚性金属连杆（立体描边 + 象牙芯） -->
+              <path id="c7-crank-rod-outline" d="M 108 153 L 108 72" stroke="#1d1b1c" stroke-width="9" stroke-linecap="round" fill="none" />
+              <path id="c7-crank-rod" d="M 108 153 L 108 72" stroke="#f3ead8" stroke-width="5.2" stroke-linecap="round" fill="none" />
+              <!-- 4. 顶层双铰链铆钉：上方活塞销钉 & 下方随大轮实体辐条公转的曲柄销钉 -->
+              <g id="c7-piston-pin" transform="translate(108, 72)">
+                <circle cx="0" cy="0" r="6.5" fill="#d9a441" stroke="#1d1b1c" stroke-width="2" />
+                <circle cx="0" cy="0" r="2.6" fill="#fc4109" />
+              </g>
+              <g id="c7-crank-pin" transform="translate(108, 153)">
+                <circle cx="0" cy="0" r="7.2" fill="#d9a441" stroke="#1d1b1c" stroke-width="2" />
+                <circle cx="0" cy="0" r="3" fill="#fc4109" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="c7-rig c7-rig-right">
+            <img class="c7-gear c7-gear-big" id="c7-gear-big-r" src="./assets/prop-gear-brass.webp" alt="" />
+            <img class="c7-gear c7-gear-small" id="c7-gear-small-r" src="./assets/prop-gear-copper.webp" alt="" />
+            <svg class="c7-gauge-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="64" r="42" fill="rgba(243,234,216,0.14)" stroke="rgba(243,234,216,0.55)" stroke-width="2" />
+              <path d="M 28 64 A 32 32 0 0 1 92 64" fill="none" stroke="rgba(246,214,99,0.7)" stroke-width="3" stroke-dasharray="3 5" />
+              <line id="c7-gauge-needle" x1="60" y1="64" x2="60" y2="30" stroke="#fc4109" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="60" cy="64" r="5" fill="#f3ead8" stroke="#1d1b1c" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="c7-top-copy" data-beat-group="0">
+          <p class="md-tag"><span class="md-sym">###</span><span>07. own the horizon. fully.</span></p>
+          <h2 class="c7-head" data-reveal="lines">
+            AI is not the equalizer. It is the <span class="serif-em">amplifier.</span><span class="c7-anchor-1"></span>
+          </h2>
+          <p class="zh-note">AI 不是拉平差距的均衡器，它是放大意图的棱镜。</p>
+        </div>
+
+        <div class="c7-architect p-mid stage-prop">
+          <div class="architect-figure">
+            <img class="base-pose" id="c7-architect-img" src="./assets/table-architect.webp" alt="Architect leaning confidently forward behind the studio table" />
+            <img class="blink-layer" id="c7-architect-blink" src="./assets/table-architect-blink.webp" alt="" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div class="c7-table stage-prop">
+          <div class="c7-table-props">
+            <div class="c7-kettle-prop" aria-hidden="true">
+              <svg class="c7-steam" viewBox="0 0 40 36">
+                <path id="c7-steam-1" d="M 15 34 Q 10 22 15 14 Q 20 6 15 2" fill="none" stroke="#f4efe8" stroke-width="2.4" stroke-linecap="round" opacity="0.82"/>
+                <path id="c7-steam-2" d="M 24 34 Q 29 22 24 14 Q 19 6 24 2" fill="none" stroke="#f4efe8" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+              </svg>
+              <svg viewBox="0 0 84 84">
+                <ellipse cx="42" cy="74" rx="34" ry="7" fill="#ded7cc" stroke="#201e1f" stroke-width="1.3" stroke-opacity="0.22"/>
+                <path d="M 55 30 C 68 30, 68 54, 55 54" fill="none" stroke="#efe7da" stroke-width="6" stroke-linecap="round"/>
+                <rect x="20" y="20" width="36" height="48" rx="7" fill="#f3ece0" stroke="#201e1f" stroke-width="1.5" stroke-opacity="0.24"/>
+              </svg>
+            </div>
+
+            <div class="c7-plate" id="c7-plate">
+              <span class="c7-plate-ripple" id="c7-plate-ripple" aria-hidden="true"></span>
+              <div class="c7-plate-slot" aria-hidden="true"></div>
+            </div>
+
+            <div class="c7-notebook-prop" aria-hidden="true"></div>
+          </div>
+
+          <div class="c7-footer" data-beat-group="1">
+            <p class="c7-sub" data-reveal="lines">
+              When the output feels hollow, don't blame the model. <span class="serif-em">Sharpen the human signing it.</span>
+            </p>
+            <p class="zh-note">产出空洞时别责怪工具——去打磨那个提出意图、并敢为结果署名的你。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 9: ± protocols for the human loop (3D Perspective Ruled Notepad) -->
+    <section class="scene scene-notes" data-scene="notes" aria-label="Protocols for the human loop">
+      <div class="scene-inner">
+        <div class="notepad-sheet">
+          <p class="md-tag"><span class="md-sym">##</span><span>protocols for the human loop</span></p>
+
+          <div class="notes-pane" id="notes-stop">
+            <h2 class="notes-title">things to <span class="serif-em">deprecate</span><span class="notes-anchor-1"></span></h2>
+            <ul class="notes-list">
+              <li><span class="ls-x" style="--delay: 90ms">treating “AI” as a noun instead of a verb</span></li>
+              <li><span class="ls-x" style="--delay: 250ms">prompting once and spectating the result</span></li>
+              <li><span class="ls-x" style="--delay: 410ms">sanding down edges just to please a benchmark</span></li>
+              <li><span class="ls-x" style="--delay: 570ms">waiting for the next model release before shipping</span></li>
+            </ul>
+          </div>
+
+          <div class="notes-pane" id="notes-start">
+            <h2 class="notes-title">things to <span class="serif-em">compile daily</span><span class="notes-anchor-2"></span></h2>
+            <ul class="notes-list">
+              <li><span class="ls-hl" style="--delay: 110ms">ship the ugly first draft, then iterate to version 100</span></li>
+              <li><span class="ls-hl" style="--delay: 290ms">walk somewhere no recommendation feed can index</span></li>
+              <li><span class="ls-hl" style="--delay: 470ms">ask the dumber, more foundational question out loud</span></li>
+              <li><span class="ls-hl" style="--delay: 650ms">put your real name on everything you release</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 10: — Outro (暗室微聚光星尘剧场) -->
+    <section class="scene scene-outro" data-scene="outro" aria-label="Outro">
+      <div class="scene-inner outro-layout">
+        <canvas class="theater-canvas outro-stardust-canvas" id="outro-stardust-canvas" aria-hidden="true"></canvas>
+
+        <p class="outro-soft" data-reveal="lines">Every model name in your config will expire in six months. That is fine.</p>
+        <h2 class="outro-bold" data-reveal="lines">
+          I'd rather be <span class="accent-em">specifically wrong</span><br />
+          than vaguely correct.<span class="outro-anchor"></span>
+        </h2>
+        <p class="zh-note">六个月后所有模型代号都会过时。宁可具体地笨拙，也不要模糊地正确。</p>
+        <p class="outro-sign">— stay specifically human. · compiled Nov 2026</p>
+        <div class="outro-actions">
+          <button class="outro-btn primary" id="outro-open-raw" type="button">read FUTURE.md</button>
+          <button class="outro-btn" id="outro-replay" type="button">replay from top ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12 卡片 Index 扑克墙覆层 -->
+  <aside class="index-overlay" id="index-overlay" aria-label="Chapter Index">
+    <div class="index-grid" id="index-grid"></div>
+  </aside>
+
+  <!-- 圆形虹膜转场色块 -->
+  <div class="iris-wash" id="iris-wash" aria-hidden="true"></div>
+
+  <!-- 原生模态窗：FUTURE.md 纯文本源码查看器 -->
+  <dialog id="raw-md-dialog" closedby="any" aria-labelledby="raw-dialog-title">
+    <div class="file-bar">
+      <span class="file-title" id="raw-dialog-title">FUTURE.md</span>
+      <div class="file-actions">
+        <button class="file-btn" id="raw-copy" type="button">copy</button>
+        <button class="file-btn" id="raw-download" type="button">download</button>
+        <button class="file-btn" id="raw-close" type="button">close</button>
+      </div>
+    </div>
+    <pre class="file-body" id="raw-body"></pre>
+  </dialog>
+
+  <!-- 全局细腻胶片噪点层 -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 静态无障碍纯文本兜底 (?read 或 prefers-reduced-motion) -->
+  <article id="read">
+    <div class="read-top">
+      <span>FUTURE.md · Plain Text Reader</span>
+      <a href="?" id="read-exit">interactive edition ↗</a>
+    </div>
+    <pre class="read-pre" id="read-pre"></pre>
+  </article>
+
+  <script type="module" src="./js/engine.js?v=3.7"></script>
+</body>
+</html>

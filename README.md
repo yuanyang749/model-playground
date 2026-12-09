@@ -11,6 +11,8 @@
 
 | 项目名称 | 创建模型 | 类型 | 在线体验 |
 | :--- | :--- | :--- | :--- |
+| **NB3 GAME LAB · 游戏资产实时检视台** | `Nano Banana 3` | 4 合 1 WebGL2 实时法线光照 × 拆层视差 × 3D 分层 SVG 卡牌工作台 | [立即体验](https://yuanyang749.github.io/model-playground/nb3-game-lab/) |
+| **FUTURE.md · 未来备忘录** | `Gemini 4 Carbon` | 后智能体时代超现实交互宣言 | [立即体验](https://yuanyang749.github.io/model-playground/future-md/) |
 | **VOXEL STRIKE · 方块突击** | `Claude Opus 5.5` | 3D 体素第一人称波次生存射击游戏 | [立即游玩](https://yuanyang749.github.io/model-playground/voxel-strike/) |
 | **ORBITONE · 星轨** | `Claude Opus 5.5` | 开普勒行星轨道音乐盒与多音色合成器 | [立即体验](https://yuanyang749.github.io/model-playground/orbitone/) |
 | **隔代夺蛋：2026 \| Cyber Eggs** | `Gemini 4 Argon` | 双时空同屏微操街机爽游 | [立即开抢](https://yuanyang749.github.io/model-playground/cyber-eggs/) |
@@ -89,6 +91,34 @@
 - **昼夜三主题与物理互动**：支持晴朗海风、落日熔金、星夜巡航（含体积光车头灯与远方灯塔光束）切换，内置 Turbo 全力冲刺飙汗、抛物线投喂小鱼入半透明弹性喉囊及 Web Audio 合成车铃声。
 
 详见 [`pelican-bike/README.md`](./pelican-bike/README.md)。
+
+---
+
+## 6. FUTURE.md · 未来备忘录 (`./future-md`)
+> **创建模型**：`Gemini 4 Carbon`
+
+![FUTURE.md](./assets/future-md.png)
+
+聚焦**“后智能体时代·当智力成为自来水，人类为何不可替代”**的「全幕活体剧场」式超现实英文杂志宣言（支持顶栏 `中` 按钮一键切换中文微注脚），全套 **23 件拆层/多帧眨眼透明资产**均由本地 Codex 图像模型原创定制。
+- **全 10 幕实时程序化活体剧场**：告别静态图片展板——涵盖 Hero 三棱镜 7 色光谱折射与零位移眨眼、可鼠标拨动的黄铜龙头流体光瀑、反重力问号海、5 台同步 CRT 绿波示波器 vs 1% 异常频谱、实时 P-Q-R-S-T 心跳 ECG（靠近手套飙升 BPM）与落瓣、独立黄铜指挥棒 + 7 只双帧 Boids 折纸鸟群、无框裸透明物件 + 逆时针倒走怀表 + 崩塌文字刚体、3D 铰链推门流动星海与丁达尔光柱，以及 39:26（3:2）齿数比解析相位真实啮合的机械齿轮连杆放大器。
+- **纯正西文 Editorial 排版与 60fps 交互框架**：采用 `Bricolage Grotesque` × `Instrument Serif italic` × `Cutive Mono` 三体混排，配备滚轮橡皮筋跟手阻尼、跨幕方向性重叠转场、WAAPI 弹性文字揭示、象牙星瞳罗盘、12 张 3D 倾角扑克索引墙及原生 `<dialog>` 源码查看器。
+
+详见 [`future-md/README.md`](./future-md/README.md)。
+
+---
+
+## 7. NB3 GAME LAB · 游戏资产实时检视台 (`./nb3-game-lab`)
+> **资产生成模型**：`gemini-nano-banana-3`（Vertex AI）
+
+![NB3 GAME LAB](./assets/nb3-game-lab.png)
+
+围绕 **Nano Banana 3** 三大游戏引擎级隐藏能力打造的 4 合 1 零依赖浏览器检视台，全站 **12 组高分辨率图像/透明拆层/3D 法线/公制深度资产 + 3 张可编程分层 SVG** 全部原生生成并实机运行：
+- **01 法线光照（WebGL2 Normal + Metric Depth）**：单张 2D 原画衍生 1:1 表面法线与公制深度，驱动鼠标实时 Blinn-Phong 点光源、拖动分屏对比、深度微视差与纯白模（Clay）验真。
+- **02 拆层视差（Layer Decomposition + 8 帧动作精灵）**：单次 API 一拆四透明景深图层，搭配头盔中轴 + 脚底基线对齐的 4×2 透明骑士跑跳图集与 3D Z-轴 5 层爆炸视图。
+- **03 SVG 卡牌（可编程 3D 分层 SVG 肉鸽战斗）**：内联渲染 3 张 `svg_layering` 卡牌与透明底 Boss「深渊守卫」，支持三语热切换、狂暴数值实时注入、出牌 `feGaussianBlur` 脉冲、SVG DOM X-Ray 包围盒透视与单层显隐，以及真 3D 裸眼全息视差和 Z-轴拆层玻璃平面展示。
+- **04 提灯地牢（5-Pass WebGL2 终极合体）**：融合多景深拆层与 1:1 像素对齐的 8 帧角色 3D 法线图集，实现暖橙随身提灯 + 鼠标青色探照灯、左向自动镜像 `N.x` 法线与实时白模法线贴合透视。
+
+详见 [`nb3-game-lab/README.md`](./nb3-game-lab/README.md)。
 
 ---
 

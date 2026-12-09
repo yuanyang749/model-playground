@@ -10,7 +10,7 @@
     />
     <meta
       name="description"
-      content="模型演练场（Model Playground）：汇聚由 Claude Opus 5.5、Gemini 4 Argon 与 Gemini 4 Hydrogen 等前沿大模型端到端打造的零依赖浏览器互动游戏与创作工具。"
+      content="模型演练场（Model Playground）：汇聚由 Nano Banana 3、Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Argon 与 Gemini 4 Hydrogen 等前沿大模型端到端打造的零依赖浏览器互动游戏与创作工具。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -289,6 +289,14 @@
         color: #ff9447;
       }
 
+      .badge.future {
+        color: #ff6b45;
+      }
+
+      .badge.nb3 {
+        color: #79a7ff;
+      }
+
       .model-pill {
         display: inline-flex;
         align-items: center;
@@ -364,6 +372,40 @@
       .legend-dot.hydrogen {
         background: #818cf8;
         box-shadow: 0 0 6px #818cf8;
+      }
+
+      .model-pill.carbon {
+        background: rgba(10, 12, 18, 0.88);
+        border: 1px solid rgba(252, 65, 9, 0.78);
+        color: #ffbfa8;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      }
+
+      .model-pill.carbon::before {
+        background: #fc4109;
+        box-shadow: 0 0 6px #fc4109;
+      }
+
+      .legend-dot.carbon {
+        background: #fc4109;
+        box-shadow: 0 0 6px #fc4109;
+      }
+
+      .model-pill.nb3 {
+        background: rgba(10, 12, 18, 0.88);
+        border: 1px solid rgba(91, 141, 239, 0.82);
+        color: #cfe0ff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      }
+
+      .model-pill.nb3::before {
+        background: #5b8def;
+        box-shadow: 0 0 6px #5b8def;
+      }
+
+      .legend-dot.nb3 {
+        background: #5b8def;
+        box-shadow: 0 0 6px #5b8def;
       }
 
       .body {
@@ -476,6 +518,18 @@
         color: #e0e7ff;
       }
 
+      .card.future-card:hover .cta {
+        background: rgba(252, 65, 9, 0.16);
+        border-color: rgba(252, 65, 9, 0.58);
+        color: #ffd5c7;
+      }
+
+      .card.nb3-card:hover .cta {
+        background: rgba(91, 141, 239, 0.18);
+        border-color: rgba(91, 141, 239, 0.62);
+        color: #dbe8ff;
+      }
+
       footer {
         margin-top: 56px;
         padding-top: 24px;
@@ -516,7 +570,9 @@
         </div>
         <div class="header-right">
           <div class="model-legend">
+            <span class="legend-chip"><i class="legend-dot nb3"></i>Nano Banana 3 (1)</span>
             <span class="legend-chip"><i class="legend-dot opus"></i>Claude Opus 5.5 (2)</span>
+            <span class="legend-chip"><i class="legend-dot carbon"></i>Gemini 4 Carbon (1)</span>
             <span class="legend-chip"><i class="legend-dot gemini"></i>Gemini 4 Argon (1)</span>
             <span class="legend-chip"><i class="legend-dot hydrogen"></i>Gemini 4 Hydrogen (1)</span>
             <span class="legend-chip"><i class="legend-dot antigravity"></i>Google Antigravity (1)</span>
@@ -538,6 +594,76 @@
       </header>
 
       <main class="grid">
+        <!-- Project 00: Nano Banana 3 Game Lab -->
+        <a class="card nb3-card" href="./nb3-game-lab/">
+          <div class="preview">
+            <img src="./assets/nb3-game-lab.png" alt="Nano Banana 3 · 游戏资产实时检视台 WebGL2 提灯法线地牢实机画面" loading="lazy" />
+            <div class="badge-row">
+              <span class="badge nb3">4-in-1 Engine Lab</span>
+              <span class="model-pill nb3">Nano Banana 3</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="model-meta">
+              <span>资产模型：<strong>Nano Banana 3</strong></span>
+              <span>WebGL2 × 3D 分层 SVG</span>
+            </div>
+            <div class="title-row">
+              <h2>NB3 GAME LAB</h2>
+              <span class="zh">游戏资产实时检视台</span>
+            </div>
+            <p class="desc">
+              深度挖掘 Nano Banana 3 三大隐藏引擎级能力打造的 4 合 1 实机检视台（12 组原生透明图层/法线/深度资产 + 3 张可编程分层 SVG）。支持 2.5D 法线与公制深度实时光照、单图 4 层拆层与 8 帧透明骑士跑跳、肉鸽卡牌真 3D 拆层视差与 SVG DOM X-Ray 透视，以及 5-Pass WebGL2 提灯法线地牢。
+            </p>
+            <div class="tags">
+              <span class="tag">3D 分层可编程 SVG 卡牌</span>
+              <span class="tag">WebGL2 表面法线 &amp; 深度</span>
+              <span class="tag">8 帧透明动作 × 法线图集</span>
+              <span class="tag">SVG DOM X-Ray 透视</span>
+              <span class="tag">5-Pass 提灯法线地牢</span>
+            </div>
+            <div class="cta">
+              <span>启动工作台 · 体验 4 大引擎实测</span>
+              <span>→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 0: FUTURE.md -->
+        <a class="card future-card" href="./future-md/">
+          <div class="preview">
+            <img src="./assets/future-md.png" alt="FUTURE.md · 未来备忘录 超现实交互宣言实机画面" loading="lazy" />
+            <div class="badge-row">
+              <span class="badge future">Interactive Manifesto</span>
+              <span class="model-pill carbon">Gemini 4 Carbon</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="model-meta">
+              <span>创建模型：<strong>Gemini 4 Carbon</strong></span>
+              <span>超现实叙事交互宣言</span>
+            </div>
+            <div class="title-row">
+              <h2>FUTURE.md</h2>
+              <span class="zh">未来备忘录 · 人类手册</span>
+            </div>
+            <p class="desc">
+              以纯正西文 Editorial 三体排版与 23 件 Codex 100% 原创拆层/多帧透明资产打造的「全幕活体剧场」交互宣言（支持顶栏一键切换中文微注脚）。融合三棱镜 7 色光谱折射、可拨动流体光瀑龙头、同步 CRT 示波器、实时 ECG 心跳、Boids 扑翼折纸鸟群指挥台、无框倒走怀表刚体崩塌、3D 铰链开门星海与啮合齿轮机械放大器。
+            </p>
+            <div class="tags">
+              <span class="tag">23 件 Codex 拆层透明资产</span>
+              <span class="tag">全 10 幕 Canvas 活体剧场</span>
+              <span class="tag">Boids 鸟群 + 齿轮连杆</span>
+              <span class="tag">3D 铰链开门与无框物理</span>
+              <span class="tag">西文三体 + 中文微注脚</span>
+            </div>
+            <div class="cta">
+              <span>翻开备忘录 · 进入 12 幕舞台</span>
+              <span>→</span>
+            </div>
+          </div>
+        </a>
+
         <!-- Project 1: Voxel Strike -->
         <a class="card voxel-card" href="./voxel-strike/">
           <div class="preview">
