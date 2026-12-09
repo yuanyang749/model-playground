@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nano Banana 3 · 骑士小队 2D 骨骼割草 Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>圣光铁骑 · 秘境远征 | Nano Banana 3 RPG</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,101 +11,203 @@
   <div id="app">
     <canvas id="game-canvas"></canvas>
 
-    <!-- Loading Splash -->
+    <!-- Fantasy Loading Splash -->
     <div id="loading-overlay">
-      <div class="loading-card">
-        <div class="loading-badge">NANO BANANA 3 · 2D RIGGING DEMO</div>
-        <h1>圣光赛博骑士小队</h1>
-        <p id="loading-status">正在加载 2D 分层骨骼资产与世界纹理...</p>
-        <div class="loading-bar-wrap">
+      <div class="loading-frame fantasy-panel">
+        <img class="loading-crest" src="assets/knight/base.png" alt="Cyber Paladin" />
+        <div class="loading-subtitle">NANO BANANA 3 · 2D RIGGING RPG</div>
+        <h1>圣光铁骑：秘境远征</h1>
+        <p id="loading-status">正在唤醒英雄小队与骨骼图层...</p>
+        <div class="loading-bar-track">
           <div id="loading-bar-fill"></div>
         </div>
       </div>
     </div>
 
-    <!-- Minimal HUD Layer (toggle with H) -->
+    <!-- Game HUD Layer (toggle with H) -->
     <div id="hud-layer">
-      <!-- Top-Left Party & Run Status -->
-      <div class="hud-top-left glass-panel">
-        <div class="hud-row-main">
-          <div class="lv-badge">Lv.<span id="hud-level">1</span></div>
-          <div class="exp-block">
-            <div class="exp-meta">
-              <span class="party-title">赛博圣骑士小队</span>
-              <span id="hud-wave">Wave 1 · 00:00</span>
+      <!-- Top-Left: 4-Hero Party Frames -->
+      <div class="party-hud">
+        <div class="leader-frame fantasy-panel">
+          <div class="portrait-wrap leader-portrait">
+            <img src="assets/knight/parts/06_head.png" alt="圣骑士" />
+            <div class="lv-diamond"><span id="hud-level">1</span></div>
+          </div>
+          <div class="leader-bars">
+            <div class="leader-name-row">
+              <span class="hero-title">圣光铁骑</span>
+              <span class="atk-tag">ATK <strong id="hud-atk">48</strong></span>
             </div>
-            <div class="exp-bar-bg">
-              <div id="hud-exp-fill" class="exp-bar-fill"></div>
+            <div class="rpg-bar hp-bar">
+              <div id="hud-hp-fill" class="rpg-bar-fill hp-fill" style="width: 100%"></div>
+              <span id="hud-hp" class="bar-text">460 / 460</span>
+            </div>
+            <div class="rpg-bar exp-bar">
+              <div id="hud-exp-fill" class="rpg-bar-fill exp-fill" style="width: 0%"></div>
             </div>
           </div>
         </div>
-        <div class="hud-stats-row">
-          <div class="stat-pill"><span class="dot dot-hp"></span>HP <strong id="hud-hp">420/420</strong></div>
-          <div class="stat-pill"><span class="dot dot-atk"></span>ATK <strong id="hud-atk">48</strong></div>
-          <div class="stat-pill"><span class="dot dot-kill"></span>击杀 <strong id="hud-kills">0</strong></div>
-          <div class="stat-pill"><span class="dot dot-loot"></span>战利品 <strong id="hud-loot">0</strong></div>
+
+        <div class="allies-row">
+          <div class="ally-mini fantasy-panel" data-hero="mage">
+            <img src="assets/allies/mage/parts/04_head.png" alt="星术师" />
+            <div class="ally-bar"><div id="hp-ally-mage" class="ally-fill" style="width: 100%"></div></div>
+          </div>
+          <div class="ally-mini fantasy-panel" data-hero="cleric">
+            <img src="assets/allies/cleric/parts/04_head.png" alt="圣牧师" />
+            <div class="ally-bar"><div id="hp-ally-cleric" class="ally-fill" style="width: 100%"></div></div>
+          </div>
+          <div class="ally-mini fantasy-panel" data-hero="rogue">
+            <img src="assets/allies/rogue/parts/04_head.png" alt="暗影刃" />
+            <div class="ally-bar"><div id="hp-ally-rogue" class="ally-fill" style="width: 100%"></div></div>
+          </div>
         </div>
       </div>
 
-      <!-- Top-Right Action Controls -->
-      <div class="hud-top-right">
-        <button id="btn-auto" class="ctrl-btn active" title="切换自动/手动 (T)">
-          <span class="btn-dot"></span>
-          <span id="lbl-auto">AUTO AI</span>
-          <kbd>T</kbd>
-        </button>
-        <button id="btn-bones" class="ctrl-btn" title="显示/隐藏 2D 骨骼线框 (B)">
-          <span>BONES</span>
-          <kbd>B</kbd>
-        </button>
-        <button id="btn-riglab" class="ctrl-btn accent" title="打开 2D 骨骼拆解实验室 (R)">
-          <span>RIG LAB</span>
-          <kbd>R</kbd>
-        </button>
-        <button id="btn-sfx" class="ctrl-btn active" title="音效开关 (M)">
-          <span id="lbl-sfx">SFX ON</span>
-          <kbd>M</kbd>
-        </button>
-        <button id="btn-hide-hud" class="ctrl-btn" title="隐藏全部 UI 纯净录屏 (H)">
-          <span>PURE</span>
-          <kbd>H</kbd>
-        </button>
+      <!-- Top-Center: Wave Shield + Dynamic Boss Bar -->
+      <div class="top-center-stack">
+        <div class="wave-crest fantasy-panel">
+          <span id="hud-wave" class="wave-label">WAVE 1 · 00:00</span>
+          <span class="crest-sep">◆</span>
+          <span class="crest-stat">击杀 <strong id="hud-kills">0</strong></span>
+          <span class="crest-sep">◆</span>
+          <span class="crest-stat">战利品 <strong id="hud-loot">0</strong></span>
+        </div>
+
+        <div id="boss-bar-wrap" class="boss-frame fantasy-panel hidden">
+          <div class="boss-title-row">
+            <span class="boss-skull">☠</span>
+            <span class="boss-name">深渊符文战将 · ABYSSAL WARLORD</span>
+            <span id="boss-hp-text" class="boss-hp-num">520 / 520</span>
+          </div>
+          <div class="boss-hp-track">
+            <div id="boss-hp-trail" class="boss-hp-trail" style="width: 100%"></div>
+            <div id="boss-hp-fill" class="boss-hp-fill" style="width: 100%"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Bottom Skill & Loot Toast Area -->
+      <!-- Top-Right: Compact Game Icon Cluster + Settings Menu -->
+      <div class="top-right-cluster">
+        <button id="btn-auto" class="auto-orb active" title="切换自动战斗 / 手动接管 (T)">
+          <span class="orb-ring"></span>
+          <span id="lbl-auto" class="orb-text">AUTO</span>
+        </button>
+
+        <button id="btn-bag" class="game-icon-btn" title="战利品行囊 (I)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5a3 3 0 0 1 6 0h3.2a1.8 1.8 0 0 1 1.78 2.05l-1.4 9.8A2.5 2.5 0 0 1 16.1 19H7.9a2.5 2.5 0 0 1-2.48-2.15l-1.4-9.8A1.8 1.8 0 0 1 5.8 5H9zm2 0h2a1 1 0 1 0-2 0zm-2 5h6v1.8H9V10z"/>
+          </svg>
+          <span id="bag-badge" class="icon-badge hidden">0</span>
+        </button>
+
+        <button id="btn-sfx" class="game-icon-btn active" title="音效开关 (M)">
+          <svg id="icon-sfx-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/>
+          </svg>
+          <svg id="icon-sfx-off" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4zm15.59 3 2.7 2.7-1.41 1.41L18.17 13.4l-2.7 2.7-1.41-1.41 2.7-2.7-2.7-2.7 1.41-1.41 2.7 2.7 2.71-2.7 1.41 1.41-2.7 2.71z"/>
+          </svg>
+        </button>
+
+        <div class="menu-anchor">
+          <button id="btn-menu" class="game-icon-btn" title="骨骼工坊与显示设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.49.42l-.36 2.54c-.58.23-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.8c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+            </svg>
+          </button>
+          <div id="game-menu-pop" class="menu-popover fantasy-panel hidden">
+            <button id="menu-riglab" class="menu-item">
+              <span>🦴 2D 骨骼拆解实验室</span>
+              <kbd>R</kbd>
+            </button>
+            <button id="menu-bones" class="menu-item">
+              <span>⚡ 战场骨骼透视</span>
+              <kbd>B</kbd>
+            </button>
+            <button id="menu-hide-hud" class="menu-item">
+              <span>📷 纯净无 UI 模式</span>
+              <kbd>H</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave / Elite Announcement Banner -->
+      <div id="announce-banner" class="announce-banner hidden">
+        <div class="announce-sub">NEW WAVE</div>
+        <div id="announce-title" class="announce-title">第 1 波 · 秘境魔潮来袭</div>
+      </div>
+
+      <!-- Loot Toast Notifications -->
       <div id="loot-toast-stack"></div>
 
-      <div class="hud-bottom-bar glass-panel">
-        <button id="btn-skill-slash" class="skill-chip" title="圣光符文重斩 (Space)">
-          <span class="skill-key">SPACE</span>
-          <span class="skill-name">圣光符文重斩</span>
-          <span id="cd-slash" class="skill-cd">READY</span>
-        </button>
-        <button id="btn-skill-ult" class="skill-chip ult" title="小队连携奥义 (E)">
-          <span class="skill-key">E</span>
-          <span class="skill-name">星辉全队奥义</span>
-          <span id="cd-ult" class="skill-cd">READY</span>
-        </button>
-        <div class="control-hint">
-          <span>WASD / 拖曳移动</span>
-          <span class="sep">·</span>
-          <span>B 骨骼</span>
-          <span class="sep">·</span>
-          <span>R 实验室</span>
-          <span class="sep">·</span>
-          <span>H 纯净</span>
+      <!-- Bottom-Center: Fantasy RPG Action Bar (3 Active Skills) -->
+      <div class="action-bar-wrap">
+        <div class="action-bar fantasy-panel">
+          <button id="btn-skill-slash" class="skill-slot ready" title="圣光符文重斩 (Space)">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M25.5 4.5 13 17l2 2L27.5 6.5l-2-2zM11 15l-4.5 4.5 2.5 2.5L13.5 17.5 11 15zm-5.5 6.5L3 27l5.5-2.5-3-3z" fill="#54f0ff"/>
+              <path d="M18 6a12 12 0 0 1 8 8" stroke="#ffd447" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div id="cd-mask-slash" class="skill-cd-mask"></div>
+            <span id="cd-slash" class="skill-cd-num"></span>
+            <kbd class="slot-key">SPACE</kbd>
+            <span class="slot-label">圣光斩</span>
+          </button>
+
+          <button id="btn-skill-ult" class="skill-slot ult ready" title="星辉全队奥义 (E)">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3l3.1 8.4L27.5 14l-8.4 3.1L16 25.5l-3.1-8.4L4.5 14l8.4-2.6L16 3z" fill="#ffd447"/>
+              <circle cx="16" cy="14" r="10.5" stroke="#ff8f3a" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+            </svg>
+            <div id="cd-mask-ult" class="skill-cd-mask"></div>
+            <span id="cd-ult" class="skill-cd-num"></span>
+            <kbd class="slot-key">E</kbd>
+            <span class="slot-label">星辉奥义</span>
+          </button>
+
+          <button id="btn-skill-dash" class="skill-slot dash ready" title="盾击冲锋 (Shift)">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M17 5l9 3.5v7.5c0 5.6-3.9 9.7-9 11.5-5.1-1.8-9-5.9-9-11.5V8.5L17 5z" fill="#63d7ff" opacity="0.9"/>
+              <path d="M4 12h7M3 16h6M5 20h6" stroke="#fff3a8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div id="cd-mask-dash" class="skill-cd-mask"></div>
+            <span id="cd-dash" class="skill-cd-num"></span>
+            <kbd class="slot-key">SHIFT</kbd>
+            <span class="slot-label">盾击冲锋</span>
+          </button>
         </div>
       </div>
+
+      <!-- Loot Bag Modal -->
+      <aside id="bag-drawer" class="side-drawer fantasy-panel hidden">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-eyebrow">EXPEDITION LOOT</div>
+            <h2>小队战利品行囊</h2>
+          </div>
+          <button id="btn-close-bag" class="icon-close" aria-label="关闭">✕</button>
+        </div>
+        <div class="bag-summary">
+          <div>攻击加成 <strong id="bag-bonus-atk">+0</strong></div>
+          <div>生命加成 <strong id="bag-bonus-hp">+0</strong></div>
+          <div>暴击加成 <strong id="bag-bonus-crit">+0%</strong></div>
+        </div>
+        <div id="bag-list" class="bag-list">
+          <div class="bag-empty">击杀魔物后会自动拾取稀有装备提升小队战力。</div>
+        </div>
+      </aside>
     </div>
 
     <!-- Subtle Restore HUD Pill when hidden -->
-    <button id="btn-restore-hud" class="restore-hud-btn hidden" title="显示 HUD (H)">显示界面 (H)</button>
+    <button id="btn-restore-hud" class="restore-hud-btn fantasy-panel hidden" title="显示界面 (H)">显示界面 (H)</button>
 
-    <!-- 2D Rig Lab Drawer -->
-    <aside id="rig-lab-drawer" class="rig-drawer hidden">
-      <div class="rig-drawer-header">
+    <!-- 2D Rig Lab Drawer (Hidden by default, accessed from Settings Menu or R key) -->
+    <aside id="rig-lab-drawer" class="side-drawer fantasy-panel hidden">
+      <div class="drawer-header">
         <div>
-          <div class="rig-eyebrow">NANO BANANA 3 · MULTI-LAYER RIGGING</div>
+          <div class="drawer-eyebrow">NANO BANANA 3 · MULTI-LAYER RIGGING</div>
           <h2>2D 骨骼拆解实验室</h2>
         </div>
         <button id="btn-close-riglab" class="icon-close" aria-label="关闭">✕</button>

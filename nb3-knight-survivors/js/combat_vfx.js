@@ -139,6 +139,34 @@ export class CombatVFX {
     }
   }
 
+  spawnFootDust(x, y, isHeavy = false) {
+    const count = isHeavy ? 4 : 2;
+    for (let i = 0; i < count; i++) {
+      this.particles.push({
+        x: x + (Math.random() - 0.5) * (isHeavy ? 22 : 12),
+        y: y + (Math.random() - 0.5) * 6,
+        vx: (Math.random() - 0.5) * (isHeavy ? 48 : 28),
+        vy: -14 - Math.random() * (isHeavy ? 26 : 16),
+        size: (isHeavy ? 4.2 : 2.6) + Math.random() * 2.0,
+        color: isHeavy ? "rgba(214, 194, 152, 0.72)" : "rgba(222, 208, 174, 0.55)",
+        life: isHeavy ? 0.34 : 0.24,
+        maxLife: isHeavy ? 0.34 : 0.24,
+      });
+    }
+    if (isHeavy) {
+      this.slashes.push({
+        x,
+        y: y + 1,
+        angle: 0,
+        radius: 26,
+        color: "rgba(218, 198, 156, 0.45)",
+        life: 0.22,
+        maxLife: 0.22,
+        kind: "ring",
+      });
+    }
+  }
+
   spawnDamageNumber(x, y, amount, kind = "normal") {
     const label =
       kind === "heal"
