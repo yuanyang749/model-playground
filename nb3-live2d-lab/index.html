@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nano Banana 3 · Live2D 14 层一键拆件工坊</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="workbench">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <a class="back-portal" href="../" title="返回模型演练场首页" aria-label="返回模型演练场首页">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </a>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 12 12 17 22 12" />
+            <polyline points="2 17 12 22 22 17" />
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Nano Banana 3</h1>
+          <span class="brand-sep">/</span>
+          <span class="brand-sub">Live2D 14 层一键拆件工坊</span>
+        </div>
+      </div>
+
+      <!-- 3-Character Switcher -->
+      <nav class="tab-nav" aria-label="切换拆件角色">
+        <div class="tablist" role="tablist" aria-label="切换拆件角色" id="char-tablist">
+          <button type="button" role="tab" aria-selected="true" data-char="char_a">
+            <span class="tab-idx">01</span>
+            <span>Nana-3 · 香蕉拟人</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-char="char_b">
+            <span class="tab-idx">02</span>
+            <span>Shiro · 银发猫耳</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-char="char_c">
+            <span class="tab-idx">03</span>
+            <span>青鸾 · 国风狐耳</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="header-meta" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="header-metrics">14 层 · 加载中</span>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Viewport -->
+      <section class="viewport-pane" aria-label="角色检视视口">
+        <div class="viewport-header">
+          <div class="vp-title">
+            <span class="vp-badge" id="vp-char-badge">1-Shot 14 Layers</span>
+            <h2 id="vp-char-title">Nana-3 · 香蕉 3 拟人娘</h2>
+          </div>
+
+          <div class="view-switcher" role="group" aria-label="视口检视模式" id="view-switcher">
+            <button type="button" class="v-tab active" data-view="live">Live2D 实时动效</button>
+            <button type="button" class="v-tab" data-view="explode">3D 14 层爆炸</button>
+            <button type="button" class="v-tab" data-view="matrix">14 层独立矩阵</button>
+            <button type="button" class="v-tab" data-view="compare">原图 / 重合成分屏</button>
+          </div>
+        </div>
+
+        <div class="viewport-body" id="viewport-body">
+          <!-- Mode A / B / D: Portrait Interactive Stage (Live2D / 3D Explode / Compare) -->
+          <div class="portrait-stage-wrap" id="portrait-stage-wrap">
+            <!-- Group Highlight Bar (visible in 3D Explode mode) -->
+            <div class="explode-toolbar" id="explode-toolbar" hidden>
+              <button type="button" class="grp-btn active" data-group="all">全部 14 层</button>
+              <button type="button" class="grp-btn" data-group="face">头发与五官 (09–14)</button>
+              <button type="button" class="grp-btn" data-group="arms">外套与补全素臂 (05–07)</button>
+              <button type="button" class="grp-btn" data-group="base">素体与无人背景 (01–03)</button>
+            </div>
+
+            <!-- Interactive 3:4 Card Rig -->
+            <div class="rig-viewport" id="rig-viewport">
+              <div class="rig-world" id="rig-world">
+                <!-- 14 stacked transparent PNG planes injected here -->
+              </div>
+
+              <!-- Original vs Composite Split Compare Overlay -->
+              <div class="compare-overlay" id="compare-overlay" hidden>
+                <div class="compare-orig-clip" id="compare-orig-clip">
+                  <img id="compare-orig-img" alt="原始未拆层立绘" draggable="false" />
+                </div>
+                <div class="split-handle" id="compare-split-handle" style="left: 50%;">
+                  <div class="split-line"></div>
+                  <div class="split-knob" title="左右拖动对比原图与 14 层重合成">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 18l-6-6 6-6" />
+                      <path d="M15 6l6 6-6 6" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="cmp-pill left">原画 (1 张图)</div>
+                <div class="cmp-pill right">14 层透明 PNG 重合成</div>
+              </div>
+            </div>
+
+            <!-- Floating Metrics Card -->
+            <div class="stage-metrics" id="stage-metrics">
+              <div class="metric-item">
+                <span class="m-label">原画重合成一致度</span>
+                <strong class="m-val" id="metric-match">98.7%</strong>
+              </div>
+              <div class="metric-item">
+                <span class="m-label">像素误差 MAE</span>
+                <strong class="m-sub" id="metric-mae">3.36 / 255</strong>
+              </div>
+              <div class="metric-item">
+                <span class="m-label">单次拆层耗时</span>
+                <strong class="m-sub" id="metric-time">93.0s</strong>
+              </div>
+              <div class="metric-item">
+                <span class="m-label">当前激活图层</span>
+                <strong class="m-sub" id="metric-visible">14 / 14</strong>
+              </div>
+            </div>
+
+            <div class="stage-hint" id="stage-hint">
+              移动鼠标可驱动 2.5D 转头凝视与挂件物理摇曳 · 右侧可逐层关灯验真或一键脱外套
+            </div>
+          </div>
+
+          <!-- Mode C: 7x2 Independent Transparent PNG Matrix -->
+          <div class="matrix-view" id="matrix-view" hidden>
+            <div class="matrix-head">
+              <div>
+                <h3 id="matrix-title">全部 14 层独立透明 PNG 总览（RGBA 864×1152）</h3>
+                <p>浅色棋盘格用于高亮极细眉毛与嘴唇线条；点击任意一层可在实时视口中单独聚焦该层</p>
+              </div>
+              <span class="vp-badge" id="matrix-badge">14 / 14 LAYERS</span>
+            </div>
+            <div class="matrix-grid" id="matrix-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Inspector Sidebar -->
+      <aside class="inspector" aria-label="拆层与动效检查器">
+        <div class="insp-section">
+          <div class="insp-heading">核心演示动作</div>
+          <div class="seg-grid seg-2">
+            <button type="button" class="chip accent" id="btn-outerwear">一键脱机能短外套</button>
+            <button type="button" class="chip" id="btn-peel">自动剥洋葱拆解</button>
+            <button type="button" class="chip" id="btn-blink">触发眨眼 + 抖耳</button>
+            <button type="button" class="chip primary-soft" id="btn-export-psd">导出 14 层真 PSD</button>
+          </div>
+        </div>
+
+        <div class="insp-section">
+          <div class="insp-heading">Live2D 动效与 3D 参数</div>
+          <div class="seg-grid seg-3" style="margin-bottom: 11px;">
+            <button type="button" class="btn-sm active" id="toggle-look">视线跟随</button>
+            <button type="button" class="btn-sm active" id="toggle-blink">自动眨眼</button>
+            <button type="button" class="btn-sm active" id="toggle-sway">发丝物理</button>
+          </div>
+          <div class="slider-list">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="slider-motion">动效幅度</label>
+                <output class="slider-val" for="slider-motion" data-unit="%">100%</output>
+              </div>
+              <input type="range" id="slider-motion" min="0" max="160" value="100" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="slider-explode">3D Z-轴层间距</label>
+                <output class="slider-val" for="slider-explode" data-unit="%">0%</output>
+              </div>
+              <input type="range" id="slider-explode" min="0" max="100" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="insp-section layers-section">
+          <div class="layers-head">
+            <div class="insp-heading" style="margin-bottom: 0;">图层面板 (<span id="layers-count">14 / 14</span>)</div>
+            <div class="layer-quick-btns">
+              <button type="button" class="mini-btn" id="btn-all-on">全显</button>
+              <button type="button" class="mini-btn" id="btn-only-body">仅素体</button>
+              <button type="button" class="mini-btn" id="btn-only-bg">仅背景</button>
+            </div>
+          </div>
+          <div class="layers-list" id="layers-list">
+            <!-- 14 interactive layer rows (top to bottom) -->
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

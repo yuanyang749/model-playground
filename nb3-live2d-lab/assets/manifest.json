@@ -1,0 +1,854 @@
+{
+  "model": "gemini-nano-banana-3",
+  "characters": [
+    {
+      "id": "char_a",
+      "name": "Nana-3",
+      "title": "香蕉 3 拟人娘",
+      "subtitle": "赛博甜酷双马尾 · 机能短外套",
+      "accent": "#e5b84b",
+      "width": 864,
+      "height": 1152,
+      "baseFile": "./assets/char_a/base.webp",
+      "decomposeSec": 93.03,
+      "mae": 3.36,
+      "matchPct": 98.68,
+      "outerwearIndex": 6,
+      "outerwearLabel": "一键脱机能短外套",
+      "layers": [
+        {
+          "index": 0,
+          "code": "01_background",
+          "label": "无人背景 (AI 补全)",
+          "role": "bg",
+          "file": "./assets/char_a/layer_01_background.webp",
+          "transparentPct": 0.0,
+          "anchor": [
+            50.0,
+            50.0
+          ],
+          "bboxPct": [
+            0.0,
+            0.0,
+            100.0,
+            100.0
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 1,
+          "code": "02_back_hair",
+          "label": "后发与双马尾",
+          "role": "hair_back",
+          "file": "./assets/char_a/layer_02_back_hair.webp",
+          "transparentPct": 84.0,
+          "anchor": [
+            49.59,
+            16.12
+          ],
+          "bboxPct": [
+            12.04,
+            8.85,
+            87.15,
+            60.76
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 2,
+          "code": "03_body_base",
+          "label": "素体与光头无脸",
+          "role": "body",
+          "file": "./assets/char_a/layer_03_body_base.webp",
+          "transparentPct": 73.2,
+          "anchor": [
+            51.22,
+            100.0
+          ],
+          "bboxPct": [
+            23.61,
+            11.98,
+            78.82,
+            100.0
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 3,
+          "code": "04_choker",
+          "label": "颈圈与菱形吊坠",
+          "role": "neck",
+          "file": "./assets/char_a/layer_04_choker.webp",
+          "transparentPct": 99.4,
+          "anchor": [
+            51.1,
+            39.63
+          ],
+          "bboxPct": [
+            46.88,
+            37.5,
+            55.32,
+            41.75
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 4,
+          "code": "05_left_arm",
+          "label": "左臂与手 (背面补全)",
+          "role": "arm_l",
+          "file": "./assets/char_a/layer_05_left_arm.webp",
+          "transparentPct": 96.5,
+          "anchor": [
+            73.55,
+            48.21
+          ],
+          "bboxPct": [
+            62.27,
+            40.97,
+            84.84,
+            89.24
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 5,
+          "code": "06_right_arm",
+          "label": "右臂与手 (背面补全)",
+          "role": "arm_r",
+          "file": "./assets/char_a/layer_06_right_arm.webp",
+          "transparentPct": 96.8,
+          "anchor": [
+            32.29,
+            35.91
+          ],
+          "bboxPct": [
+            21.3,
+            31.25,
+            43.29,
+            62.33
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 6,
+          "code": "07_jacket",
+          "label": "可脱机能短外套",
+          "role": "outerwear",
+          "file": "./assets/char_a/layer_07_jacket.webp",
+          "transparentPct": 91.5,
+          "anchor": [
+            50.12,
+            82.99
+          ],
+          "bboxPct": [
+            13.89,
+            40.1,
+            86.34,
+            82.99
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 7,
+          "code": "08_waist_chain",
+          "label": "腰间香蕉金属链",
+          "role": "charm",
+          "file": "./assets/char_a/layer_08_waist_chain.webp",
+          "transparentPct": 98.3,
+          "anchor": [
+            62.15,
+            69.75
+          ],
+          "bboxPct": [
+            54.51,
+            68.75,
+            69.79,
+            78.73
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 8,
+          "code": "09_left_eye",
+          "label": "左眼一式 (含睫毛)",
+          "role": "eye_l",
+          "file": "./assets/char_a/layer_09_left_eye.webp",
+          "transparentPct": 99.4,
+          "anchor": [
+            57.0,
+            26.82
+          ],
+          "bboxPct": [
+            52.89,
+            24.48,
+            61.11,
+            29.17
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 9,
+          "code": "10_right_eye",
+          "label": "右眼一式 (含睫毛)",
+          "role": "eye_r",
+          "file": "./assets/char_a/layer_10_right_eye.webp",
+          "transparentPct": 99.5,
+          "anchor": [
+            42.82,
+            27.86
+          ],
+          "bboxPct": [
+            38.77,
+            25.61,
+            46.88,
+            30.12
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 10,
+          "code": "11_eyebrows",
+          "label": "左右独立眉毛",
+          "role": "brow",
+          "file": "./assets/char_a/layer_11_eyebrows.webp",
+          "transparentPct": 99.0,
+          "anchor": [
+            49.25,
+            23.57
+          ],
+          "bboxPct": [
+            39.0,
+            22.31,
+            59.49,
+            24.83
+          ],
+          "lightPreview": true
+        },
+        {
+          "index": 11,
+          "code": "12_mouth_nose",
+          "label": "嘴唇与小鼻点",
+          "role": "mouth",
+          "file": "./assets/char_a/layer_12_mouth_nose.webp",
+          "transparentPct": 99.4,
+          "anchor": [
+            50.58,
+            31.99
+          ],
+          "bboxPct": [
+            48.38,
+            30.03,
+            52.78,
+            33.94
+          ],
+          "lightPreview": true
+        },
+        {
+          "index": 12,
+          "code": "13_front_hair",
+          "label": "前刘海与翘呆毛",
+          "role": "hair_front",
+          "file": "./assets/char_a/layer_13_front_hair.webp",
+          "transparentPct": 93.5,
+          "anchor": [
+            49.83,
+            10.05
+          ],
+          "bboxPct": [
+            33.56,
+            4.43,
+            66.09,
+            44.62
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 13,
+          "code": "14_hair_accessories",
+          "label": "蝴蝶结与香蕉发卡",
+          "role": "acc_head",
+          "file": "./assets/char_a/layer_14_hair_accessories.webp",
+          "transparentPct": 98.2,
+          "anchor": [
+            49.77,
+            20.73
+          ],
+          "bboxPct": [
+            28.82,
+            8.85,
+            70.72,
+            25.35
+          ],
+          "lightPreview": false
+        }
+      ]
+    },
+    {
+      "id": "char_b",
+      "name": "Shiro",
+      "title": "银发猫耳 VTuber",
+      "subtitle": "暗黑格裙双马尾 · 可脱针织开衫",
+      "accent": "#df5b74",
+      "width": 864,
+      "height": 1152,
+      "baseFile": "./assets/char_b/base.webp",
+      "decomposeSec": 150.3,
+      "mae": 2.35,
+      "matchPct": 99.08,
+      "outerwearIndex": 6,
+      "outerwearLabel": "一键脱暗黑开衫",
+      "layers": [
+        {
+          "index": 0,
+          "code": "01_background",
+          "label": "无人背景 (AI 补全)",
+          "role": "bg",
+          "file": "./assets/char_b/layer_01_background.webp",
+          "transparentPct": 0.0,
+          "anchor": [
+            50.0,
+            50.0
+          ],
+          "bboxPct": [
+            0.0,
+            0.0,
+            100.0,
+            100.0
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 1,
+          "code": "02_back_hair",
+          "label": "后发与双马尾",
+          "role": "hair_back",
+          "file": "./assets/char_b/layer_02_back_hair.webp",
+          "transparentPct": 85.8,
+          "anchor": [
+            49.83,
+            17.76
+          ],
+          "bboxPct": [
+            12.27,
+            10.42,
+            87.38,
+            62.85
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 2,
+          "code": "03_body_base",
+          "label": "素体与光头无脸",
+          "role": "body",
+          "file": "./assets/char_b/layer_03_body_base.webp",
+          "transparentPct": 75.1,
+          "anchor": [
+            51.62,
+            100.0
+          ],
+          "bboxPct": [
+            23.61,
+            14.76,
+            79.63,
+            100.0
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 3,
+          "code": "04_choker",
+          "label": "哥特项圈与心形锁",
+          "role": "neck",
+          "file": "./assets/char_b/layer_04_choker.webp",
+          "transparentPct": 99.8,
+          "anchor": [
+            51.22,
+            40.67
+          ],
+          "bboxPct": [
+            46.88,
+            38.45,
+            55.56,
+            42.88
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 4,
+          "code": "05_left_arm",
+          "label": "左臂与手 (背面补全)",
+          "role": "arm_l",
+          "file": "./assets/char_b/layer_05_left_arm.webp",
+          "transparentPct": 97.2,
+          "anchor": [
+            72.69,
+            48.5
+          ],
+          "bboxPct": [
+            61.92,
+            41.67,
+            83.45,
+            87.24
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 5,
+          "code": "06_right_arm",
+          "label": "右臂与手 (背面补全)",
+          "role": "arm_r",
+          "file": "./assets/char_b/layer_06_right_arm.webp",
+          "transparentPct": 97.3,
+          "anchor": [
+            33.62,
+            38.36
+          ],
+          "bboxPct": [
+            23.5,
+            34.11,
+            43.75,
+            62.41
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 6,
+          "code": "07_cardigan",
+          "label": "可脱暗黑针织开衫",
+          "role": "outerwear",
+          "file": "./assets/char_b/layer_07_cardigan.webp",
+          "transparentPct": 91.1,
+          "anchor": [
+            51.27,
+            84.81
+          ],
+          "bboxPct": [
+            19.79,
+            39.76,
+            82.75,
+            84.81
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 7,
+          "code": "08_cat_chain",
+          "label": "腰间黑猫银链",
+          "role": "charm",
+          "file": "./assets/char_b/layer_08_cat_chain.webp",
+          "transparentPct": 99.7,
+          "anchor": [
+            63.19,
+            72.01
+          ],
+          "bboxPct": [
+            56.83,
+            71.01,
+            69.56,
+            80.99
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 8,
+          "code": "09_left_eye",
+          "label": "左眼一式 (含睫毛)",
+          "role": "eye_l",
+          "file": "./assets/char_b/layer_09_left_eye.webp",
+          "transparentPct": 99.7,
+          "anchor": [
+            57.29,
+            28.04
+          ],
+          "bboxPct": [
+            52.89,
+            25.78,
+            61.69,
+            30.3
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 9,
+          "code": "10_right_eye",
+          "label": "右眼一式 (含睫毛)",
+          "role": "eye_r",
+          "file": "./assets/char_b/layer_10_right_eye.webp",
+          "transparentPct": 99.7,
+          "anchor": [
+            42.65,
+            28.99
+          ],
+          "bboxPct": [
+            38.43,
+            26.74,
+            46.88,
+            31.25
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 10,
+          "code": "11_eyebrows",
+          "label": "左右独立眉毛",
+          "role": "brow",
+          "file": "./assets/char_b/layer_11_eyebrows.webp",
+          "transparentPct": 99.9,
+          "anchor": [
+            49.36,
+            24.78
+          ],
+          "bboxPct": [
+            39.12,
+            23.52,
+            59.61,
+            26.04
+          ],
+          "lightPreview": true
+        },
+        {
+          "index": 11,
+          "code": "12_mouth_nose",
+          "label": "嘴唇与小鼻点",
+          "role": "mouth",
+          "file": "./assets/char_b/layer_12_mouth_nose.webp",
+          "transparentPct": 100.0,
+          "anchor": [
+            50.69,
+            33.33
+          ],
+          "bboxPct": [
+            48.5,
+            31.77,
+            52.89,
+            34.9
+          ],
+          "lightPreview": true
+        },
+        {
+          "index": 12,
+          "code": "13_front_hair",
+          "label": "前刘海与翘呆毛",
+          "role": "hair_front",
+          "file": "./assets/char_b/layer_13_front_hair.webp",
+          "transparentPct": 94.4,
+          "anchor": [
+            49.42,
+            11.99
+          ],
+          "bboxPct": [
+            33.56,
+            5.64,
+            65.28,
+            50.95
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 13,
+          "code": "14_ears_ribbons",
+          "label": "可动猫耳与蝴蝶结",
+          "role": "acc_head",
+          "file": "./assets/char_b/layer_14_ears_ribbons.webp",
+          "transparentPct": 97.0,
+          "anchor": [
+            49.77,
+            26.24
+          ],
+          "bboxPct": [
+            23.61,
+            7.12,
+            75.93,
+            33.68
+          ],
+          "lightPreview": false
+        }
+      ]
+    },
+    {
+      "id": "char_c",
+      "name": "青鸾 · Qingluan",
+      "title": "赛博国风狐耳少女",
+      "subtitle": "新中式白紫狐耳 · 可脱薄纱外袍",
+      "accent": "#5b8def",
+      "width": 864,
+      "height": 1152,
+      "baseFile": "./assets/char_c/base.webp",
+      "decomposeSec": 109.75,
+      "mae": 3.72,
+      "matchPct": 98.54,
+      "outerwearIndex": 6,
+      "outerwearLabel": "一键脱渐变薄纱外袍",
+      "layers": [
+        {
+          "index": 0,
+          "code": "01_background",
+          "label": "无人月轮背景 (AI 补全)",
+          "role": "bg",
+          "file": "./assets/char_c/layer_01_background.webp",
+          "transparentPct": 0.0,
+          "anchor": [
+            50.0,
+            50.0
+          ],
+          "bboxPct": [
+            0.0,
+            0.0,
+            100.0,
+            100.0
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 1,
+          "code": "02_back_hair",
+          "label": "银紫长发后发",
+          "role": "hair_back",
+          "file": "./assets/char_c/layer_02_back_hair.webp",
+          "transparentPct": 84.4,
+          "anchor": [
+            50.06,
+            21.81
+          ],
+          "bboxPct": [
+            11.57,
+            12.33,
+            88.54,
+            80.03
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 2,
+          "code": "03_body_base",
+          "label": "国风素体与光头无脸",
+          "role": "body",
+          "file": "./assets/char_c/layer_03_body_base.webp",
+          "transparentPct": 75.3,
+          "anchor": [
+            50.17,
+            100.0
+          ],
+          "bboxPct": [
+            26.85,
+            16.06,
+            73.5,
+            100.0
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 3,
+          "code": "04_neck_jade",
+          "label": "颈间玉环项圈",
+          "role": "neck",
+          "file": "./assets/char_c/layer_04_neck_jade.webp",
+          "transparentPct": 98.1,
+          "anchor": [
+            50.0,
+            43.1
+          ],
+          "bboxPct": [
+            36.0,
+            36.11,
+            64.0,
+            50.09
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 4,
+          "code": "05_left_arm",
+          "label": "左臂与手 (背面补全)",
+          "role": "arm_l",
+          "file": "./assets/char_c/layer_05_left_arm.webp",
+          "transparentPct": 97.3,
+          "anchor": [
+            61.57,
+            45.12
+          ],
+          "bboxPct": [
+            48.38,
+            40.28,
+            74.77,
+            72.57
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 5,
+          "code": "06_right_arm",
+          "label": "右臂与手 (背面补全)",
+          "role": "arm_r",
+          "file": "./assets/char_c/layer_06_right_arm.webp",
+          "transparentPct": 97.5,
+          "anchor": [
+            34.26,
+            41.82
+          ],
+          "bboxPct": [
+            24.07,
+            38.02,
+            44.44,
+            63.37
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 6,
+          "code": "07_silk_robe",
+          "label": "可脱渐变薄纱外袍",
+          "role": "outerwear",
+          "file": "./assets/char_c/layer_07_silk_robe.webp",
+          "transparentPct": 87.3,
+          "anchor": [
+            49.59,
+            100.0
+          ],
+          "bboxPct": [
+            16.09,
+            47.57,
+            83.1,
+            100.0
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 7,
+          "code": "08_jade_tassel",
+          "label": "腰间赛博玉佩流苏",
+          "role": "charm",
+          "file": "./assets/char_c/layer_08_jade_tassel.webp",
+          "transparentPct": 99.1,
+          "anchor": [
+            41.78,
+            67.36
+          ],
+          "bboxPct": [
+            36.11,
+            65.19,
+            47.45,
+            86.89
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 8,
+          "code": "09_left_eye",
+          "label": "左眼一式 (含眼线)",
+          "role": "eye_l",
+          "file": "./assets/char_c/layer_09_left_eye.webp",
+          "transparentPct": 99.7,
+          "anchor": [
+            56.37,
+            27.82
+          ],
+          "bboxPct": [
+            52.66,
+            26.13,
+            60.07,
+            29.51
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 9,
+          "code": "10_right_eye",
+          "label": "右眼一式 (含眼线)",
+          "role": "eye_r",
+          "file": "./assets/char_c/layer_10_right_eye.webp",
+          "transparentPct": 99.7,
+          "anchor": [
+            43.58,
+            27.73
+          ],
+          "bboxPct": [
+            39.81,
+            25.95,
+            47.34,
+            29.51
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 10,
+          "code": "11_eyebrows",
+          "label": "左右独立黛眉",
+          "role": "brow",
+          "file": "./assets/char_c/layer_11_eyebrows.webp",
+          "transparentPct": 99.4,
+          "anchor": [
+            49.94,
+            24.7
+          ],
+          "bboxPct": [
+            40.74,
+            24.31,
+            59.14,
+            25.09
+          ],
+          "lightPreview": true
+        },
+        {
+          "index": 11,
+          "code": "12_mouth_nose",
+          "label": "樱唇与小鼻点",
+          "role": "mouth",
+          "file": "./assets/char_c/layer_12_mouth_nose.webp",
+          "transparentPct": 99.7,
+          "anchor": [
+            50.0,
+            31.94
+          ],
+          "bboxPct": [
+            47.92,
+            29.95,
+            52.08,
+            33.94
+          ],
+          "lightPreview": true
+        },
+        {
+          "index": 12,
+          "code": "13_front_hair",
+          "label": "前刘海与碎发",
+          "role": "hair_front",
+          "file": "./assets/char_c/layer_13_front_hair.webp",
+          "transparentPct": 89.5,
+          "anchor": [
+            50.06,
+            17.96
+          ],
+          "bboxPct": [
+            11.57,
+            8.42,
+            88.54,
+            76.56
+          ],
+          "lightPreview": false
+        },
+        {
+          "index": 13,
+          "code": "14_fox_ears_pins",
+          "label": "可动毛绒狐耳与发簪",
+          "role": "acc_head",
+          "file": "./assets/char_c/layer_14_fox_ears_pins.webp",
+          "transparentPct": 97.5,
+          "anchor": [
+            50.0,
+            23.49
+          ],
+          "bboxPct": [
+            31.02,
+            5.99,
+            68.98,
+            30.3
+          ],
+          "lightPreview": false
+        }
+      ]
+    }
+  ]
+}

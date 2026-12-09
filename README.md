@@ -11,6 +11,7 @@
 
 | 项目名称 | 创建模型 | 类型 | 在线体验 |
 | :--- | :--- | :--- | :--- |
+| **NB3 LIVE2D LAB · Live2D 14 层一键拆件工坊** | `Nano Banana 3` | 3 套角色 × 14 层透明拆件 × 3D 玻璃爆炸 × 纯前端直出真 PSD | [立即体验](https://yuanyang749.github.io/model-playground/nb3-live2d-lab/) |
 | **NB3 GAME LAB · 游戏资产实时检视台** | `Nano Banana 3` | 4 合 1 WebGL2 实时法线光照 × 拆层视差 × 3D 分层 SVG 卡牌工作台 | [立即体验](https://yuanyang749.github.io/model-playground/nb3-game-lab/) |
 | **FUTURE.md · 未来备忘录** | `Gemini 4 Carbon` | 后智能体时代超现实交互宣言 | [立即体验](https://yuanyang749.github.io/model-playground/future-md/) |
 | **VOXEL STRIKE · 方块突击** | `Claude Opus 5.5` | 3D 体素第一人称波次生存射击游戏 | [立即游玩](https://yuanyang749.github.io/model-playground/voxel-strike/) |
@@ -119,6 +120,21 @@
 - **04 提灯地牢（5-Pass WebGL2 终极合体）**：融合多景深拆层与 1:1 像素对齐的 8 帧角色 3D 法线图集，实现暖橙随身提灯 + 鼠标青色探照灯、左向自动镜像 `N.x` 法线与实时白模法线贴合透视。
 
 详见 [`nb3-game-lab/README.md`](./nb3-game-lab/README.md)。
+
+---
+
+## 8. NB3 LIVE2D LAB · Live2D 14 层一键拆件工坊 (`./nb3-live2d-lab`)
+> **资产生成模型**：`gemini-nano-banana-3`（Vertex AI）
+
+![NB3 LIVE2D LAB](./assets/nb3-live2d-lab.png)
+
+围绕 **Nano Banana 3** 单次 API 直出 14 层 Live2D 透明零件与遮挡区 AI 补全能力打造的零依赖三角色交互工坊：
+- **3 套完整 14 层角色同台热切**：收录 **Nana-3（香蕉 3 拟人娘，`98.7%` / `MAE 3.36`）**、**Shiro（银发猫耳 VTuber，`99.1%` / `MAE 2.35`）**、**青鸾（赛博国风狐耳，`98.5%` / `MAE 3.72`）**，共 42 层像素级对齐透明零件。
+- **遮挡区 AI 补全实机验真**：支持一键脱外套露出 AI 补全裸臂、一键仅看纯净无人背景与全自动逐层剥洋葱演示。
+- **Live2D 实时动效 × 3D 14 层玻璃爆炸**：统一头顶发根锚点与刚体面部基准，实现跟鼠微转头、左右眼自然眨眼、发丝/猫耳/狐耳/挂坠物理摆动，以及 Z-轴 14 层立体分组高亮。
+- **纯前端直出真 14 层 Adobe PSD**：内置浏览器端 PackBits RLE PSD 编码器，一键打包下载可直接导入 Photoshop / Photopea / Live2D Cubism 的标准分层 `.psd`。
+
+详见 [`nb3-live2d-lab/README.md`](./nb3-live2d-lab/README.md)。
 
 ---
 
