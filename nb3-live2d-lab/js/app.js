@@ -4,6 +4,9 @@ const state = {
   manifest: null,
   charId: "char_a",
   charData: null,
+  characterRequest: 0,
+  loadingCharacter: false,
+  exportingPsd: false,
   viewMode: "live", // live | explode | matrix | compare
   explodeVal: 0,    // [0..1]
   explodeGroup: "all", // all | face | arms | base
@@ -84,6 +87,18 @@ const dom = {
   btnOnlyBg: document.getElementById("btn-only-bg"),
 };
 
+const exportButtonLabel = dom.btnExportPsd.textContent;
+const characterLoadError = "角色图层加载失败，请点击角色标签重试。";
+let stageHintBeforeError = "";
+let exportFeedbackTimer;
+
+function syncExportButton() {
+  dom.btnExportPsd.disabled = state.loadingCharacter || state.exportingPsd || !state.planes.length;
+  if (!state.exportingPsd) {
+    dom.btnExportPsd.textContent = state.loadingCharacter ? "正在加载角色图层..." : exportButtonLabel;
+  }
+}
+
 function syncRange(input) {
   const min = input.min || "0";
   const max = input.max || "100";
@@ -103,7 +118,10 @@ function loadImgCached(url) {
       new Promise((resolve, reject) => {
         const im = new Image();
         im.onload = () => resolve(im);
-        im.onerror = () => reject(new Error(`Failed to load ${url}`));
+        im.onerror = () => {
+          state.imageCache.delete(url);
+          reject(new Error(`Failed to load ${url}`));
+        };
         im.src = url;
       })
     );
@@ -270,8 +288,33 @@ function startPeelDemo() {
 }
 
 async function selectCharacter(charId) {
-  stopPeel();
+  if (!state.manifest) return;
   const charData = state.manifest.characters.find((c) => c.id === charId) || state.manifest.characters[0];
+  const request = ++state.characterRequest;
+  state.loadingCharacter = true;
+  syncExportButton();
+
+  let loadedImgs;
+  try {
+    loadedImgs = await Promise.all(charData.layers.map((l) => loadImgCached(l.file)));
+  } catch (err) {
+    if (request !== state.characterRequest) return;
+    console.error(err);
+    if (dom.stageHint.textContent !== characterLoadError) {
+      stageHintBeforeError = dom.stageHint.textContent;
+      dom.stageHint.textContent = characterLoadError;
+    }
+    state.loadingCharacter = false;
+    syncExportButton();
+    return;
+  }
+  if (request !== state.characterRequest) return;
+  if (dom.stageHint.textContent === characterLoadError) {
+    dom.stageHint.textContent = stageHintBeforeError;
+  }
+
+  // Only the latest loaded request can replace the selected character and its planes.
+  stopPeel();
   state.charId = charData.id;
   state.charData = charData;
   state.hoveredLayerIdx = -1;
@@ -289,10 +332,6 @@ async function selectCharacter(charId) {
   dom.matrixTitle.textContent = `${charData.name} · 全部 ${charData.layers.length} 层独立透明 PNG（RGBA ${charData.width}×${charData.height}）`;
   dom.matrixBadge.textContent = `${charData.layers.length} / ${charData.layers.length} LAYERS`;
   dom.compareOrigImg.src = charData.baseFile;
-
-  // Preload all layer images + base
-  const loadedImgs = await Promise.all(charData.layers.map((l) => loadImgCached(l.file)));
-  loadImgCached(charData.baseFile).catch(() => {});
 
   // Rebuild 14 stacked planes (bottom to top), right layer rows (top to bottom), and 7x2 matrix cards
   dom.rigWorld.replaceChildren();
@@ -394,6 +433,8 @@ async function selectCharacter(charId) {
   updateVisibilityCounters();
   refreshHighlightClasses();
   history.replaceState(null, "", `#${charData.id}`);
+  state.loadingCharacter = false;
+  syncExportButton();
 }
 
 function triggerManualBlink() {
@@ -403,38 +444,41 @@ function triggerManualBlink() {
 }
 
 async function exportCurrentPsd() {
-  if (!state.charData || !state.planes.length) return;
-  const origText = dom.btnExportPsd.textContent;
-  dom.btnExportPsd.disabled = true;
+  if (state.loadingCharacter || state.exportingPsd || !state.charData || !state.planes.length) return;
+  // Capture metadata and layers together before yielding to paint the busy state.
+  const { id, width, height } = state.charData;
+  const psdLayers = state.planes.map((p) => ({
+    name: p.meta.code,
+    img: p.imgObj,
+    visible: p.visible,
+  }));
+  clearTimeout(exportFeedbackTimer);
+  state.exportingPsd = true;
+  syncExportButton();
   dom.btnExportPsd.textContent = "正在封装 PSD...";
+  let feedback;
   try {
     await new Promise((r) => setTimeout(r, 30));
-    const psdLayers = state.planes.map((p) => ({
-      name: p.meta.code,
-      img: p.imgObj,
-      visible: p.visible,
-    }));
-    const blob = buildLayeredPsdBlob(psdLayers, state.charData.width, state.charData.height);
+    const blob = buildLayeredPsdBlob(psdLayers, width, height);
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${state.charData.id}_${psdLayers.length}layers_live2d.psd`;
+    a.download = `${id}_${psdLayers.length}layers_live2d.psd`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    dom.btnExportPsd.textContent = `已导出 (${(blob.size / (1024 * 1024)).toFixed(1)} MB)`;
-    setTimeout(() => {
-      dom.btnExportPsd.textContent = origText;
-    }, 2200);
+    feedback = `已导出 (${(blob.size / (1024 * 1024)).toFixed(1)} MB)`;
   } catch (err) {
     console.error(err);
-    dom.btnExportPsd.textContent = "导出失败";
-    setTimeout(() => {
-      dom.btnExportPsd.textContent = origText;
-    }, 1800);
+    feedback = "导出失败";
   } finally {
-    dom.btnExportPsd.disabled = false;
+    state.exportingPsd = false;
+    syncExportButton();
+    if (!state.loadingCharacter) {
+      dom.btnExportPsd.textContent = feedback;
+      exportFeedbackTimer = setTimeout(syncExportButton, 2200);
+    }
   }
 }
 
@@ -734,6 +778,7 @@ function bindEvents() {
 }
 
 async function boot() {
+  syncExportButton();
   bindEvents();
   const resp = await fetch("./assets/manifest.json", { cache: "no-cache" });
   state.manifest = await resp.json();
@@ -749,9 +794,9 @@ async function boot() {
 
   const hashId = location.hash.replace("#", "");
   const initialId = state.manifest.characters.some((c) => c.id === hashId) ? hashId : state.manifest.characters[0].id;
-  await selectCharacter(initialId);
   setViewMode("live");
   setSplit(0.5);
+  await selectCharacter(initialId);
   requestAnimationFrame(animate);
 }
 
